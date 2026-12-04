@@ -1,0 +1,79 @@
+{
+ "name": "sentinel",
+ "description": "Sentinel scans any public wallet address read-only and returns a risk report: token and NFT approvals, exposure to drainer contracts and phishing airdrops, key and signature hygiene, and public address linkage. Nothing is signed, no keys are asked for, and fixes are one click each. Ethereum, Solana, Bitcoin and nine more chains.",
+ "version": "1.0.0",
+ "transport": "http",
+ "endpoint": "https://sentinel-wallet-risk.example.com/api/mcp",
+ "tools": [
+  {
+   "name": "scan_address",
+   "description": "Return the full read-only risk report for an address.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "chain",
+     "address"
+    ],
+    "properties": {
+     "chain": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "diff_report",
+   "description": "Compare two registry versions of one address and list what newly fired or cleared.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "chain",
+     "address",
+     "from_version",
+     "to_version"
+    ],
+    "properties": {
+     "chain": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "from_version": {
+      "type": "string"
+     },
+     "to_version": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "registry_lookup",
+   "description": "Look up a spender address against the registry tier list.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "chain",
+     "spender"
+    ],
+    "properties": {
+     "chain": {
+      "type": "string"
+     },
+     "spender": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ ],
+ "resources": [
+  "https://sentinel-wallet-risk.example.com/llms.txt",
+  "https://sentinel-wallet-risk.example.com/pricing.txt",
+  "https://sentinel-wallet-risk.example.com/agent.json"
+ ]
+}

@@ -1,0 +1,5 @@
+Contact: mailto:hello@sentinel.dev
+Expires: 2027-12-31T00:00:00Z
+Preferred-Languages: en
+Canonical: https://sentinel-wallet-risk.example.com/.well-known/security.txt
+Policy: https://sentinel-wallet-risk.example.com/security

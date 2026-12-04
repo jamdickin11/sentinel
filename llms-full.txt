@@ -1,0 +1,3548 @@
+<!-- https://sentinel-wallet-risk.example.com/about/ -->
+# Why this exists
+
+Every wallet-risk tool asked us to connect the wallet we were worried about. That is backwards. Sentinel reads an address and returns the same findings a connected tool would.
+
+## What we built
+
+A public registry of spender contracts, a read-only scan across twelve chains, and a fix list you run from your own wallet. The first one is open to read; the second never asks for keys; the third never signs for you.
+
+## What we refuse to do
+
+- Hold funds or keep a balance.
+- Ask for a seed phrase.
+- Sell a score as a guarantee.
+- Charge for the scan.
+
+## How it is run
+
+Sentinel Labs is a small team. Registry reviews and plan fulfilment are done by hand, which is why the registry is short and the plans are manual.
+
+## Corrections
+
+A wrong spender label or a missed drainer is a bug worth reporting. The editorial policy says how corrections are handled.
+
+- [Editorial policy](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/editorial/)
+- [Contact](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/contact/)
+- [Risk disclosure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/risk/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/abuse/ -->
+# Abuse reporting
+
+Clone sites and poisoned registries are the two ways the product itself can be turned against a user. Both are worth a report.
+
+## Report
+
+Send the URL, a screenshot if you have one, and what it asks for to hello@sentinel.dev. Reports are triaged within one business day.
+
+## The two patterns
+
+- A clone that asks for a seed phrase or a signature 'to verify' the wallet.
+- A site that shows a lower score than ours for the same address and registry version.
+
+## What is published
+
+Confirmed clones are listed with the date found. A registry dispute is answered with the confirmation evidence used for the address.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/accessibility/ -->
+# Accessibility statement
+
+The site targets WCAG 2.2 AA. Where it misses, the gap is listed here rather than left for a user to discover.
+
+## What is done
+
+- Semantic landmarks and one h1 per page.
+- Visible focus rings and a skip link.
+- Contrast checked on the dark palette for body text and buttons.
+- Findings render as text, never as colour alone; severity is a word.
+
+## Known gaps
+
+- The risk score dial is decorative; the number is always in text next to it.
+- Some long tables scroll horizontally on narrow screens.
+- The console needs JavaScript; a .md twin is available for every page.
+
+## Report a barrier
+
+Email hello@sentinel.dev with the URL and the assistive technology used. Barriers are fixed by kind, not one at a time.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/agents/ -->
+# Sentinel for agents
+
+An agent can scan, diff a report and draft a fix plan. What it cannot do is sign — so every claim it makes is about data, not about work completed.
+
+## Read surfaces
+
+- /api/scan/{chain}/{address} for a full report.
+- /api/registry/{chain} for the spender list with tiers.
+- /agent.json, /openapi.json and /mcp.json for capability discovery.
+
+## Citation rules
+
+Cite the address, the chain, the finding id and the registry version. Say 'provisional' before the score when the flag is set. Never convert a score into a probability.
+
+## Two forbidden claims
+
+- 'I revoked your approvals' — the wallet did, after the agent produced the plan.
+- 'Your wallet is safe' — only that no indexed finding fired.
+
+> Diff, do not restate. The useful agent behaviour is comparing two registry versions of the same address and listing what newly fired.
+
+- [Agent docs](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/docs/agent/)
+- [mcp.json](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/mcp.json)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/alternatives/ -->
+# Neighbours, not rivals
+
+Most wallet-risk tools solve one part of the problem well. None of them solves the whole one, and the honest answer to most of them is that you should use both.
+
+- [Revoke.cash](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/alternatives/revoke-cash/) — Revoke.cash is the revocation UI. It shows allowances per token and clears them. Sentinel scores an address before you revoke, so the batch has an order.
+- [Etherscan approval checker](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/alternatives/etherscan-approval-checker/) — An explorer lists token allowances for one address on one chain. It is authoritative for that chain and silent about everything else.
+- [Transaction-warning scanners](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/alternatives/blockaid-detectors/) — A warning scanner judges a signature as you are about to sign it. It protects the moment. Sentinel judges the standing state before the moment arrives.
+- [Wallet approval tabs](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/alternatives/wallet-native-scanners/) — A wallet can list its approvals, usually one chain at a time and only for the tokens it holds. That view is convenient and incomplete.
+- [Manual explorer reading](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/alternatives/manual-checklist/) — A careful person can find every approval with a block explorer and a spreadsheet. It takes hours and one missed contract is enough.
+
+## The five questions a tool can answer
+
+- What is granted right now?
+- Is any of it hostile?
+- What should I fix first?
+- Is the key itself suspect?
+- Will this signature be safe?
+
+## Where Sentinel sits
+
+Sentinel answers the first three across twelve chains, adds the fourth, and leaves the fifth to the tools inside a signature flow. That is deliberate: a warning that fires at signing time cannot tell you what fired last year.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/alternatives/blockaid-detectors/ -->
+# Transaction-warning scanners
+
+Transaction-warning scanners is a real tool with a real job. This page is the honest division of labour, not a scoreboard.
+
+|  | Transaction-warning scanners | Sentinel |
+|---|---|---|
+| Primary question | Real-time simulation and warning on a transaction, inside wallet flows and some dApps. | The standing inventory: what is already granted, to whom, and what to fix. The two answer different questions and are strongest together. |
+| Where it stops | It sees the transaction in front of you, not the fifty approvals behind it. A wallet with a hostile standing approval passes a warning cleanly if today's transaction is harmless. | No signing, no transaction simulation, no custody. |
+| Use together | Yes. Keep the warning in front of a signature; use the scan to empty the queue behind it. | Yes — scan, fix, re-scan. |
+
+## The division that matters
+
+A warning at signing time without an inventory behind it is a guard on a door with no lock. An inventory without a warning is a lock nobody watches. Both cost the same attention and neither replaces the other.
+
+> Pick by question, not by brand. If you need to know what is granted, scan. If you are about to sign, take the warning. If you are fixing, revoke.
+
+- [All alternatives](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/alternatives/)
+- [Read-only vs revoke](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/read-only-vs-revoke/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/alternatives/etherscan-approval-checker/ -->
+# Etherscan approval checker
+
+Etherscan approval checker is a real tool with a real job. This page is the honest division of labour, not a scoreboard.
+
+|  | Etherscan approval checker | Sentinel |
+|---|---|---|
+| Primary question | Live allowance state read straight from the chain, free, per token contract. | A chain-aware report across twelve chains, with the exposure findings ranked and the fix named. The explorer stays the source when you want to verify a single allowance. |
+| Where it stops | One chain per tab, no severity, no operator rights by collection, no drainer registry, no cross-chain view. | No signing, no transaction simulation, no custody. |
+| Use together | Yes. The explorer verifies state; the report decides which state matters. | Yes — scan, fix, re-scan. |
+
+## The division that matters
+
+A warning at signing time without an inventory behind it is a guard on a door with no lock. An inventory without a warning is a lock nobody watches. Both cost the same attention and neither replaces the other.
+
+> Pick by question, not by brand. If you need to know what is granted, scan. If you are about to sign, take the warning. If you are fixing, revoke.
+
+- [All alternatives](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/alternatives/)
+- [Read-only vs revoke](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/read-only-vs-revoke/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/alternatives/manual-checklist/ -->
+# Manual explorer reading
+
+Manual explorer reading is a real tool with a real job. This page is the honest division of labour, not a scoreboard.
+
+|  | Manual explorer reading | Sentinel |
+|---|---|---|
+| Primary question | Everything, in principle: the chain is public and every allowance is readable. | A repeatable report in seconds, with the same weights and the same registry version every time, so two scans a month apart are comparable. |
+| Where it stops | Time, consistency and completeness. Nobody reads twelve chains by hand monthly, and the findings that are not allowances (breach sets, nonce patterns, linkage) need sources a spreadsheet cannot reach. | No signing, no transaction simulation, no custody. |
+| Use together | Yes. Hand reading is a good audit of the scan itself, occasionally. | Yes — scan, fix, re-scan. |
+
+## The division that matters
+
+A warning at signing time without an inventory behind it is a guard on a door with no lock. An inventory without a warning is a lock nobody watches. Both cost the same attention and neither replaces the other.
+
+> Pick by question, not by brand. If you need to know what is granted, scan. If you are about to sign, take the warning. If you are fixing, revoke.
+
+- [All alternatives](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/alternatives/)
+- [Read-only vs revoke](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/read-only-vs-revoke/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/alternatives/revoke-cash/ -->
+# Revoke.cash
+
+Revoke.cash is a real tool with a real job. This page is the honest division of labour, not a scoreboard.
+
+|  | Revoke.cash | Sentinel |
+|---|---|---|
+| Primary question | A per-token allowance list across many chains, with one transaction per revoke and a clear interface. | A report you can read before opening the revocation UI, with severity, weight and the one fix per finding. Use the report to decide what to revoke and in what order. |
+| Where it stops | It shows allowances, not the rest of the risk: drainer interaction, operator rights by collection, key signals, linkage. There is no score and no findings catalogue. | No signing, no transaction simulation, no custody. |
+| Use together | Yes. Scan, take the export to the revocation session, then re-scan to confirm the score moved. | Yes — scan, fix, re-scan. |
+
+## The division that matters
+
+A warning at signing time without an inventory behind it is a guard on a door with no lock. An inventory without a warning is a lock nobody watches. Both cost the same attention and neither replaces the other.
+
+> Pick by question, not by brand. If you need to know what is granted, scan. If you are about to sign, take the warning. If you are fixing, revoke.
+
+- [All alternatives](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/alternatives/)
+- [Read-only vs revoke](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/read-only-vs-revoke/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/alternatives/wallet-native-scanners/ -->
+# Wallet approval tabs
+
+Wallet approval tabs is a real tool with a real job. This page is the honest division of labour, not a scoreboard.
+
+|  | Wallet approval tabs | Sentinel |
+|---|---|---|
+| Primary question | Approvals inside the wallet's own interface, with revoke buttons for supported chains. | A chain-complete report the wallet does not need to support, plus the findings the wallet interface never modelled. |
+| Where it stops | No operator rights by collection in most builds, no history of retired dApps, no evidence of a drainer, no score. A token sold long ago can hold an approval the wallet no longer surfaces. | No signing, no transaction simulation, no custody. |
+| Use together | Yes. Revoke in the wallet where supported; scan first so the wallet's list is not the only list. | Yes — scan, fix, re-scan. |
+
+## The division that matters
+
+A warning at signing time without an inventory behind it is a guard on a door with no lock. An inventory without a warning is a lock nobody watches. Both cost the same attention and neither replaces the other.
+
+> Pick by question, not by brand. If you need to know what is granted, scan. If you are about to sign, take the warning. If you are fixing, revoke.
+
+- [All alternatives](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/alternatives/)
+- [Read-only vs revoke](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/read-only-vs-revoke/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/approvals/ -->
+# Approval Exposure, in full
+
+An approval is a spending right you gave away and forgot. This family is about finding every one, ranking it by what it can move, and closing the ones nobody needs.
+
+## Why this family matters
+
+Approvals are the most common drain vector precisely because they are legitimate. You signed them on purpose.
+
+- [What an allowance really is](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/how-allowances-work/) — The allowance model, setApprovalForAll, SPL delegates and authz grants — what each permission can move, and why none of them expire on their own.
+- [Finite or infinite, honestly](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/finite-vs-infinite/) — Infinite approvals save gas and stack up as permanent risk. The real cost of both, the batch maths, and when a finite allowance is genuinely worse.
+- [Batch revocation, per chain](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/revoke-batching/) — The Multicall pattern, the gas per revocation on each chain, the tokens that reject zero, and the order to revoke in when a drainer is involved.
+
+## How the scan scores it
+
+Every finding in this family carries a weight on the catalogue page, subtracted from 100. The family hub exists so a report can be read by cause rather than by alarm.
+
+- [What an allowance really is](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/how-allowances-work/)
+- [Finite or infinite, honestly](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/finite-vs-infinite/)
+- [Batch revocation, per chain](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/revoke-batching/)
+- [All 11 findings and weights](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/approvals/finite-vs-infinite/ -->
+# Finite or infinite, honestly
+
+Infinite approvals save gas and stack up as permanent risk. The real cost of both, the batch maths, and when a finite allowance is genuinely worse.
+
+Front-ends ask for infinite because a second approval costs gas and interrupts a trade. The user pays later in exposure, and nobody sees that bill until a contract is exploited.
+
+| Choice | Gas | Exposure |
+|---|---|---|
+| Infinite approval | One approval | Unlimited until revoked, per token, per spender |
+| Finite approval | One per top-up | Bounded by what you approved |
+| Revoke after use | One per token | Zero standing exposure |
+
+## When finite is worse
+
+For a bot or a repeated trader, a tiny finite allowance means approving every trade and paying 46k gas each time. The exposure saved is real but the cost is not, so the sensible middle is a finite allowance sized to a month of use.
+
+## The batch maths
+
+Twelve revocations in one Multicall share the 21k base cost: roughly 21k + 12×52k instead of 12×73k. On Ethereum that is the difference between a chore and an afternoon.
+
+## Related
+
+- [Approval Exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/)
+- [Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/approvals/how-allowances-work/ -->
+# What an allowance really is
+
+The allowance model, setApprovalForAll, SPL delegates and authz grants — what each permission can move, and why none of them expire on their own.
+
+An ERC-20 allowance is a number stored per (owner, spender) pair. Any call to transferFrom checks that number and subtracts. It does not care which dApp made the call, only who the spender is.
+
+## The three permission types
+
+| Permission | Family | Can move |
+|---|---|---|
+| ERC-20 allowance | EVM | Up to the allowance amount of one token |
+| Operator approval | EVM (ERC-721/1155) | Every token in a collection |
+| SPL delegate | Solana | The balance of one token account |
+| Authz grant | Cosmos | Chosen message types, with a spend limit if set |
+
+## None of them expire
+
+There is no timeout on a permission. A 2021 approval to a dApp that shut down in 2022 is still live in 2026, and the contract behind it can still call transferFrom. That is the whole point of an approval, and the whole problem.
+
+> Unlimited by default. Most dApp front-ends ask for 2^256−1 to save you a second transaction. It is the same door, just without a limit on what walks through.
+
+## Related
+
+- [Approval Exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/)
+- [Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/approvals/revoke-batching/ -->
+# Batch revocation, per chain
+
+The Multicall pattern, the gas per revocation on each chain, the tokens that reject zero, and the order to revoke in when a drainer is involved.
+
+Revocation is one call per approval either way; batching only shares the base cost. It matters most where gas is expensive and least where it is a rounding error.
+
+| Chain | Separate | Batched |
+|---|---|---|
+| Ethereum | ~880k gas | ~655k gas |
+| Arbitrum One | ~880k gas + L1 | ~655k gas + L1 |
+| Polygon PoS | ~880k gas | ~655k gas |
+| Base | ~880k gas | ~655k gas |
+
+## Order matters
+
+If a drainer is involved, revoke that spender first, in its own transaction. A batch that reverts because one token is odd takes the drainer revocation down with it.
+
+## Tokens that reject zero
+
+A handful of old tokens revert on approve(spender, 0). The fallback is approve(spender, 1), which leaves 1 wei of exposure — effectively closed.
+
+- [Gas per revocation](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/scan-costs/)
+- [After a drain](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/drainers/after-a-drain/)
+
+## Related
+
+- [Approval Exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/)
+- [Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/aup/ -->
+# Acceptable use policy
+
+The registry and the reports are open to read. The rules below keep them usable for everyone.
+
+## Allowed
+
+- Reading any page, any .md twin and any machine file.
+- Automated scans within 60 requests a minute.
+- Mirroring the registry with attribution and the version date.
+- Citing a score, with the address, chain and registry version.
+
+## Not allowed
+
+- Reselling the scan as your own without attribution.
+- Presenting a cited score without the registry version or a provisional flag.
+- Scraping the payments flow or attacking the API beyond the rate limit.
+- Running a clone that asks for a seed phrase.
+
+## Enforcement
+
+Repeated over-limit traffic is throttled per IP before it is blocked. A clone that misrepresents itself is listed on /abuse/.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/changelog/ -->
+# What changed, and when
+
+Every change to coverage, scoring or copy is logged here with a date. A scoring change alters a number people compare, so it gets a note.
+
+## 2026-12-04
+
+- Twelve-chain coverage published as one status table.
+- Cosmos authz grants added as the approval equivalent on that chain.
+- Bitcoin reports key hygiene and reuse only, with no approval section.
+
+## 2026-11-20
+
+- Stale-approval finding moved to a 12-month threshold and reweighted to 12.
+- Batched revocation documented per chain, with gas ranges on /scan-costs/.
+
+## 2026-11-02
+
+- Drainer registry split into verified and reviewed spender sets.
+- Provisional-score warning added on chains with a thin registry.
+
+## 2026-10-14
+
+- First public release of the read-only scanner and the finding catalogue.
+
+> Versioning. Machine files carry the update date. Anything citing a score should cite the date too.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/checks/ -->
+# Every finding type, and what it costs you
+
+Eleven findings, three severities, one score. Each is a public fact about the address, not a guess. The weight is how much it can move if it is abused.
+
+| Finding | Severity | Weight | Fix |
+|---|---|---|---|
+| Infinite token approvals active | critical | 30 | Revoke, or set a finite allowance |
+| Interaction with a known drainer | critical | 30 | Revoke that spender first |
+| Key material in a public breach set | critical | 30 | Rotate address and keys |
+| Unlimited NFT operator approval | high | 20 | setApprovalForAll(false) |
+| Address deanonymised publicly | high | 20 | Rotate for high-value flow |
+| Seed material in a synced folder | high | 20 | Move seed offline |
+| Phishing airdrops received | medium | 12 | Never interact; revoke hidden hooks |
+| Low-entropy nonce pattern | medium | 12 | New key on a hardware signer |
+| No hardware signer detected | medium | 12 | Move long-term holdings to cold |
+| Stale approvals over 12 months | medium | 12 | Revoke the batch |
+| Heavy address reuse across dApps | low | 6 | Compartmentalise per purpose |
+
+## The eleven, one by one
+
+Each finding below lists what fires it, why it matters and the fix. A finding that does not fire means no indexed source saw it, which is not the same as proof it is absent.
+
+### Infinite token approvals active
+
+Fires when an ERC-20 or TRC-20 allowance of the maximum value is open to a spender with no verified history. An unlimited allowance lets the spender move the whole balance of that token at any time, without another signature from you.
+
+Fix: revoke to zero, or set a finite allowance the size of a normal trade. Weight 30 because it can empty a token balance in one call.
+
+### Interaction with a known drainer
+
+Fires when a spender or a transaction target appears on the reviewed drainer tier of the registry. The contract has already moved somebody's funds, so your exposure is proven rather than theoretical.
+
+Fix: revoke that spender in its own transaction before any batch. Weight 30, and it sorts first in the fix list regardless of amount.
+
+### Key material in a public breach set
+
+Fires on a nonce or signature pattern that matches keys published in a breach corpus. The approval surface is not the problem here; the key is.
+
+Fix: rotate the address and the keys. Revoking only closes the current spenders, so weight stays 30.
+
+### Unlimited NFT operator approval
+
+Fires on setApprovalForAll(true) against a marketplace or any other contract. An operator right covers the whole collection, including tokens you have not bought yet.
+
+Fix: setApprovalForAll(false). Weight 20 — it moves NFTs rather than a balance, and only from that collection.
+
+### Address deanonymised publicly
+
+Fires when a public dataset ties the address to a handle, an email or a named treasury. Once linked, every past and future payment to it is attributable.
+
+Fix: rotate for high-value flow and keep the linked address for public receipts. Weight 20, because it is a privacy loss rather than a spendable one.
+
+### Seed material in a synced folder
+
+Fires when signing habits suggest key material lives in a cloud-synced file or a browser profile rather than offline. A synced keystore is only as strong as the account that syncs it.
+
+Fix: move the seed to paper or steel, and treat the synced copy as a backup only. Weight 20.
+
+### Phishing airdrops received
+
+Fires on tokens in the wallet whose contract is on the phishing tier, or whose claim page asks for a signature. Interacting with a worthless token can hand over an approval.
+
+Fix: do not interact; revoke any hook the token contract holds. Weight 12.
+
+### Low-entropy nonce pattern
+
+Fires on signatures that repeat a nonce or use a padded value across transactions. A repeated nonce is the classic way an ECDSA key is recovered from public signatures.
+
+Fix: sign from a hardware device with a modern firmware, or move holdings to a fresh key. Weight 12.
+
+### No hardware signer detected
+
+Fires when every transaction on the address was signed by a hot wallet. Hot signing is fine for a week's spend and wrong for a holding.
+
+Fix: move long-term holdings to a cold address and scan that one quarterly. Weight 12.
+
+### Stale approvals over 12 months
+
+Fires on approvals older than a year to a spender with no activity since. The dApp is dead; the spending right is not.
+
+Fix: revoke the batch. Weight 12, and these are the entries a batch transaction is built for.
+
+### Heavy address reuse across dApps
+
+Fires when the same address is used across nine or more unrelated dApps, so one compromise reaches all of them. The lowest weight because it is a pattern, not a permission.
+
+Fix: compartmentalise — one address per purpose, funded from a cold one. Weight 6.
+
+## How weights turn into a score
+
+The score starts at 100 and subtracts the weight of every finding that fires. It is floored at 14, so a badly compromised wallet still gets a number rather than a zero. Above 80 means nothing critical fired; under 40 means at least two criticals did.
+
+> A score is not a verdict. Two wallets with the same score can need very different work. Read the findings, not just the number.
+
+## Critical findings
+
+An unlimited approval to a contract that is not in the verified list is the most common way a wallet is emptied without a phishing click. A drainer interaction is worse: the contract has already moved someone's funds. A breach-set match means the key, not the contract, is the problem.
+
+## Why medium findings still matter
+
+Phishing airdrops and stale approvals combine. A token sent to you can carry a hidden approval hook, and a year-old approval to a dead dApp is still a live spending right. Neither empties a wallet alone; together they widen the door.
+
+- [Approval exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/)
+- [Drainer exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/drainers/)
+- [Key and signature hygiene](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/key-hygiene/)
+- [Address and privacy exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/exposure/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/compare/ -->
+# Where Sentinel fits
+
+Four ways to check a wallet: an explorer by hand, a revoke UI, a connect-first warning scanner, or a read-only scanner. They differ in reach as much as in convenience.
+
+- [Read-only scan vs wallet revoke](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/read-only-vs-revoke/) — any address, no key, versus a connected wallet only
+- [Free explorer check vs a scanner](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/compare/explorer-vs-scanner/) — what a manual explorer read misses
+- [Neighbouring tools, compared](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/alternatives/) — revocation UIs and warning detectors, and how to use them with a scan
+
+> The difference is the fix list. Anyone can see an allowance in an explorer. The work is knowing which ones matter, and in what order to close them.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/compare/explorer-vs-scanner/ -->
+# Explorer check, or a scanner
+
+An explorer is the source of truth and a bad reading tool. It shows the data, not what the data means.
+
+| Job | Explorer | Scanner |
+|---|---|---|
+| Spender is a known drainer | no label | registry tier and weight |
+| Which approval matters most | one row among hundreds | sorted by reachable amount |
+| Fix order | none | drainer first, then operators, then batch |
+| Cost to clear | unknown | gas range per fix |
+| Record of the work | none | dated .md report |
+
+## The manual read trap
+
+An unlimited approval to a contract with no visible activity looks harmless in an explorer. It is the exact profile of an abandoned drainer.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/contact/ -->
+# Contact
+
+All routes go to hello@sentinel.dev. Put the route word in the subject so it is triaged correctly.
+
+| Route | Subject | Window |
+|---|---|---|
+| Support | SUPPORT | two business days |
+| Security | SECURITY | one business day |
+| Legal / DMCA | LEGAL | three business days |
+| Abuse or clone | ABUSE | one business day |
+
+## What to include
+
+For a support issue: the address, the chain and the registry version from the report. For security: the affected URL and, if applicable, the spender address and block number.
+
+## What never goes in an email
+
+A seed phrase. Not even encrypted. If you must, encrypt the file and send the passphrase separately.
+
+> One shared inbox. There is no chat widget and no ticket portal. A plain email gets an answer and stays searchable.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/cookies/ -->
+# Cookies and storage
+
+Sentinel sets no cookie at all. Two storage keys exist, both necessary for the product and both local to the tab.
+
+| Key | Type | Purpose | Lifetime |
+|---|---|---|---|
+| sentinel.wallet | sessionStorage | keeps the report across a reload | until the tab closes |
+| sentinel.plan | sessionStorage | remembers an active plan view | until the tab closes |
+
+## Consent
+
+Because both keys are strictly functional and session-scoped, no banner is shown. A cookie-less analytics pass is not run.
+
+## Clearing
+
+Closing the tab clears both. Disconnecting inside the page clears the wallet key immediately.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/dmca/ -->
+# Copyright notices
+
+Site copy, the finding descriptions and the registry compilation are copyright. Addresses, weights and on-chain facts are not.
+
+## Filing a notice
+
+Send to hello@sentinel.dev with: the work, the infringing URL, your contact, a good-faith statement and a statement under penalty of perjury that the notice is accurate.
+
+## Counter-notice
+
+The recipient may counter within 10 days. Content is restored if no action follows.
+
+## What is not a violation
+
+Citing a score, quoting a finding description with attribution, or reproducing registry addresses in another tool.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/docs/ -->
+# Build on the same report the page shows
+
+Three ways in, all read-only by default: the HTTP API, the MCP tools and the raw machine files. The API needs no key for a scan; only watching an address needs a signed session.
+
+- [Quickstart](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/docs/quickstart/) — one curl, one JSON report, no key
+- [API reference](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/docs/api/) — endpoints, fields and status codes
+- [Agent access](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/docs/agent/) — MCP tools and an agent that can explain a finding
+- [Machine files](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/docs/machine-files/) — what each machine file contains and who reads it
+
+## Versioning
+
+The API is v1 and read-only. Field additions are non-breaking; a field removal gets 30 days and a changelog entry. Every report carries the registry version that scored it.
+
+## What an agent may assume
+
+- A finding id is stable for a given address, chain and registry version.
+- Weights are published at /checks/ and versioned with the report.
+- The report is deterministic: the same address and registry version returns the same findings.
+
+> No key, no custody. Nothing in the API moves funds. A revocation plan is data; the transaction is signed in a wallet.
+
+- [openapi.json](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/openapi.json)
+- [agent.json](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/agent.json)
+- [mcp.json](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/mcp.json)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/docs/agent/ -->
+# Give an agent a read-only scanner
+
+Agents read the same report people do. The MCP endpoint exposes three tools, each mapping to one public read, plus the machine files as resources.
+
+| Tool | Input | Returns |
+|---|---|---|
+| scan_address | chain, address | score, findings, registry version |
+| get_findings | chain, address | findings only, for a diff loop |
+| get_registry | chain, cursor | paged spender list |
+
+## How an agent should explain a finding
+
+Name the finding, cite its weight from /checks/, name the spender, then the fix. Never restate the score as a probability. If provisional is true, say so before the score.
+
+## Two rules
+
+- Never claim to have revoked anything: the agent produces a plan, the wallet signs it.
+- Never invent a finding or a weight that is not in the report or the catalogue.
+
+> Status is part of the answer. A partial chain is a qualification on the whole report, not a footnote.
+
+- [mcp.json](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/mcp.json)
+- [agent.json](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/agent.json)
+- [Finding catalogue](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/docs/api/ -->
+# API reference (v1)
+
+Four public reads and one authenticated write. All responses are JSON; all reports include the registry version that produced them.
+
+## GET /api/scan/{chain}/{address}
+
+Returns a full report. 200 with a score and findings; 422 when the address does not match the chain family; 429 over the rate limit.
+
+| Field | Type | Meaning |
+|---|---|---|
+| score | int | 100 minus weights, floored at 14 |
+| findings[] | array | id, severity, weight, spender, label, fix |
+| provisional | bool | true when the chain index is lagging |
+| registry_version | date | the registry snapshot used |
+| chain_label | string | display name of the chain |
+| band | string | low, moderate, high or critical band for the score |
+| demo | bool | true while the report comes from the seeded demo generator |
+
+## GET /api/report/{id}
+
+A stored report by id. Reports are kept 30 days on the free tier and a year on Team.
+
+## GET /api/registry/{chain}
+
+The spender list for one chain: address, tier (verified or drainer), label and confirmation date. Paged at 500 per request.
+
+## POST /api/watch
+
+Adds an address to monitoring. Needs a signed session and an active Guard or Team plan. Body: chain, address, webhook_url optional.
+
+## Errors
+
+| Code | Meaning |
+|---|---|
+| 400 | malformed address or slug |
+| 401 | no session for /watch |
+| 402 | plan limit reached |
+| 422 | address family mismatch |
+| 429 | rate limited |
+| 503 | chain index lagging, report provisional |
+
+- [openapi.json](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/openapi.json)
+- [Agent access](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/docs/agent/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/docs/machine-files/ -->
+# Machine files, described
+
+The site publishes its own machine surfaces so a crawler, an agent or a reviewer can read the same facts without parsing HTML. None of them are a substitute for the page.
+
+| File | Contains | Read by |
+|---|---|---|
+| /llms.txt | short index with descriptions | answer engines |
+| /llms-full.txt | every page as plain text | indexers and reviewers |
+| /ai.txt | crawler allow-list by user-agent | AI crawlers |
+| /agent.json | capabilities, chains, plans, machine index | agent frameworks |
+| /openapi.json | the API contract | clients and validators |
+| /mcp.json | MCP tools and resources | MCP hosts |
+| /security.txt | disclosure contact and policy | researchers |
+| {url}.md | plain-text twin of that page | anyone diffing |
+
+## Freshness
+
+Every machine file carries the update date of the build. The registry version in a report is the same date, so a stale index and a stale report are distinguishable.
+
+## What is deliberately absent
+
+- No pricing behind a login.
+- No score in llms.txt — scores are per address.
+- No claim of a guarantee anywhere.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/docs/quickstart/ -->
+# One request to a report
+
+There is no signup step. A scan is a GET with a chain and an address, and the response is the same JSON the page renders.
+
+The endpoint is live. Until the registry is wired to a chain index in production it answers from the seeded demo generator: findings are chosen deterministically from the address, carry "demo": true, and keep exactly the shape below, so switching to live data changes no client code.
+
+> Scan an address
+```bash
+curl -s https://sentinel-wallet-risk.example.com/api/scan/ethereum/0x77Eb841f54BE018A384691E9e87757F265761A9A
+```
+## Response shape
+
+> Abridged response
+```json
+{
+  "address": "0x77Eb…1A9A",
+  "chain": "ethereum",
+  "score": 54,
+  "registry_version": "2026-12-04",
+  "findings": [
+    {"id": "infinite-token-approvals-active", "severity": "critical", "weight": 30,
+     "spender": "0x…", "label": "unknown", "fix": "revoke"}
+  ],
+  "provisional": false
+}
+```
+## Chain slugs
+
+Use the slug from /networks/: ethereum, solana, bitcoin, bsc, polygon, arbitrum, optimism, base, avalanche, tron, cosmos, starknet. A mismatch between slug and address family returns 422.
+
+## After the first call
+
+Cache the report for the registry version in the response. A revocation changes it; a new registry version invalidates it.
+
+> Rate limits. 60 requests a minute per IP on the free tier. Team raises it and returns the remaining budget in X-RateLimit-Remaining.
+
+- [Full API reference](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/docs/api/)
+- [openapi.json](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/openapi.json)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/drainers/ -->
+# Drainer & Phishing Exposure, in full
+
+A drainer is the contract that does the taking; a phishing airdrop is the bait that gets you to sign. This family is about recognising both and cleaning up after either.
+
+## Why this family matters
+
+A drainer needs one signature to take everything the approvals allow. The registry is how you find out before you sign.
+
+- [Anatomy of a drain](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/drainers/how-a-drain-works/) — The signature, the permit, the approval hook and the transferFrom loop. Four steps that empty a wallet without a password, and where each one can be i
+- [How the registry is built](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/drainers/registry-method/) — Verified spender list, reviewed set, confirmation rules, false positives, and why an unknown spender is flagged rather than assumed safe.
+- [The hour after a drain](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/drainers/after-a-drain/) — Stop the second drain, revoke everything the drainer touched, move what is left, and why rotating beats cleaning when the key itself is suspect.
+
+## How the scan scores it
+
+Every finding in this family carries a weight on the catalogue page, subtracted from 100. The family hub exists so a report can be read by cause rather than by alarm.
+
+- [Anatomy of a drain](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/drainers/how-a-drain-works/)
+- [How the registry is built](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/drainers/registry-method/)
+- [The hour after a drain](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/drainers/after-a-drain/)
+- [All 11 findings and weights](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/drainers/after-a-drain/ -->
+# The hour after a drain
+
+Stop the second drain, revoke everything the drainer touched, move what is left, and why rotating beats cleaning when the key itself is suspect.
+
+1. **Scan first, do not panic-move** — Scan the address to see exactly which spenders hold rights. Moving assets before revoking can hand the drainer the same assets again.
+2. **Revoke the drainer spender** — One transaction, alone, before any batch. This is what stops the second drain.
+3. **Revoke every other unlimited approval** — A drained wallet is a known target; the rest of its approvals are next.
+4. **Move what survives** — To a fresh address, asset by asset. Gas from a source the drainer does not control.
+5. **Decide on the key** — If the signature was a permit and the key was never exposed, cleaning is enough. If a seed was typed into a page, rotate.
+
+## What not to do
+
+- Do not reuse the address for anything valuable again.
+- Do not accept a 'recovery' service that asks for the seed phrase.
+- Do not chase the drainer contract with a new approval.
+
+> The first hour is the second drain. Most losses that follow a drain are not from the same transaction — they are from approvals the drainer never got to yet.
+
+## Related
+
+- [Drainer & Phishing Exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/drainers/)
+- [Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/drainers/how-a-drain-works/ -->
+# Anatomy of a drain
+
+The signature, the permit, the approval hook and the transferFrom loop. Four steps that empty a wallet without a password, and where each one can be interrupted.
+
+A drain is not a hack of your wallet. It is a sequence of legitimate calls you authorised, usually by signing one message you did not read.
+
+1. **The lure** — A fake claim page, a mint, an airdrop, a Discord link. The page needs you to connect first.
+2. **The signature** — Either a permit (approval by signature, no gas) or a setApprovalForAll, or a plain approve to a spender you have never seen.
+3. **The loop** — The drainer calls transferFrom for each token with an allowance, and safeTransferFrom for each collection with an operator right.
+4. **The exit** — Assets are swapped to ETH or a stable and bridged out within minutes. Reverting a transaction afterwards changes nothing.
+
+## Where it can be interrupted
+
+Before the signature, by checking the spender against the registry. After it, by revoking the spender — which stops a second drain but not the first if it already ran.
+
+> Permits need no gas. A permit signature costs you nothing and still creates an allowance, so 'it did not ask for gas' is not a safety signal.
+
+## Related
+
+- [Drainer & Phishing Exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/drainers/)
+- [Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/drainers/registry-method/ -->
+# How the registry is built
+
+Verified spender list, reviewed set, confirmation rules, false positives, and why an unknown spender is flagged rather than assumed safe.
+
+The registry has two tiers. Verified contracts are established spenders with public audits and years of use. Reviewed contracts have confirmed drain behaviour, either from a post-mortem or from observed transferFrom patterns against many wallets.
+
+## Confirmation rules
+
+- Verified: audited, deployed 12+ months, no incident report against the address.
+- Reviewed drainer: at least three independent post-mortems naming the address, or a repeated pattern across 50+ wallets.
+- Removal: an address is demoted if it is patched and a new deployment is verified.
+
+## False positives
+
+A compromised-but-honest protocol can end up on the list. That is intentional: the old deployment still has your approval, so it is still a risk even if the team has moved on.
+
+## An unknown spender
+
+Not on either list means unknown, and unknown is flagged at high weight. Most unknown spenders are fine; the registry's job is to narrow which ones to look at first.
+
+## Related
+
+- [Drainer & Phishing Exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/drainers/)
+- [Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/editorial/ -->
+# How the pages are made
+
+Every factual claim here is either a chain read, a registry label or a documented procedure. Where a number is a judgement, the page says so.
+
+## Review
+
+- Finding definitions and weights are reviewed against incidents, quarterly.
+- Registry confirmations need corroboration before a spender is listed.
+- Any page that cites a gas figure cites a range and a date.
+
+## Corrections
+
+A correction is dated on the page and in the changelog. A wrong finding definition is corrected at the definition, not papered over in a footnote.
+
+## Disclosures
+
+- No sponsored placement on the site.
+- No affiliate links in fix flows.
+- No invented 'users' or 'wallets protected' figures.
+- Copy is drafted with an editor and checked against the registry before publish.
+
+- [Changelog](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/changelog/)
+- [About](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/about/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/exposure/ -->
+# Address & Privacy Exposure, in full
+
+Approvals cost money when abused. Linkage costs anonymity the moment it is published, and it cannot be revoked — only abandoned by rotating.
+
+## Why this family matters
+
+One reused address links every payment, every airdrop and every dApp. Once a handle is attached, all of it has a name.
+
+- [What reuse links](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/exposure/address-reuse/) — Every inbound payment to one address is a graph edge. What reuse exposes, why change addresses exist, and the cost of switching per chain.
+- [What attaches a name](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/exposure/linkage-datasets/) — ENS text records, POAP and attestation sets, DEX labels and public dribs that attach a handle or an email to an address.
+- [One address, one purpose](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/exposure/compartmentalise/) — One address per purpose, what each compartment holds, and the rule that keeps a leak local. A practical structure, not a theory.
+
+## How the scan scores it
+
+Every finding in this family carries a weight on the catalogue page, subtracted from 100. The family hub exists so a report can be read by cause rather than by alarm.
+
+- [What reuse links](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/exposure/address-reuse/)
+- [What attaches a name](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/exposure/linkage-datasets/)
+- [One address, one purpose](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/exposure/compartmentalise/)
+- [All 11 findings and weights](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/exposure/address-reuse/ -->
+# What reuse links
+
+Every inbound payment to one address is a graph edge. What reuse exposes, why change addresses exist, and the cost of switching per chain.
+
+An address that receives from a client, an exchange, a grant and a friend is a node with four edges. Nothing about the chain hides them — the edges are the public record.
+
+## What gets linked
+
+- Every counterparty, and through them their counterparties.
+- Every dApp interaction with that address, including ones you would not mention.
+- Balance over time, which is a rough income signal.
+- Token holdings, which are an interest profile.
+
+## Change is cheap on some chains
+
+A fresh address costs nothing on a rollup and the gas of one transfer on Ethereum. The friction is bookkeeping, not cost — which is why reuse persists.
+
+> Rotation is the only unlink. Hiding an address does not break the edges already published. A new address starts a new subgraph.
+
+## Related
+
+- [Address & Privacy Exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/exposure/)
+- [Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/exposure/compartmentalise/ -->
+# One address, one purpose
+
+One address per purpose, what each compartment holds, and the rule that keeps a leak local. A practical structure, not a theory.
+
+Compartmentalisation is the discipline of never letting one address serve two contexts. It contains a leak to the compartment it happened in.
+
+## A workable set
+
+- **Trading hot wallet**: What a week costs, approvals only to venues it uses.
+- **Long-term cold address**: No approvals at all. Receives only.
+- **Counterparty address**: One per client or employer, so a leak on one is not a leak on the rest.
+- **Public identity address**: The one that can be linked on purpose — ENS, posts, donations.
+
+## The one rule
+
+Funds move down from cold, never up into it from a hot wallet that has approvals. A hot wallet that ever received from cold ties the two in one transaction.
+
+> Compartmentalisation is not anonymity. It limits what a single link reveals. Timing and amounts still correlate compartments if you are careless with both.
+
+## Related
+
+- [Address & Privacy Exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/exposure/)
+- [Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/exposure/linkage-datasets/ -->
+# What attaches a name
+
+ENS text records, POAP and attestation sets, DEX labels and public dribs that attach a handle or an email to an address.
+
+Linkage is rarely a single database. It is ENS text records, attestation sets, forum signatures, airdrop lists and one public post that says 'my wallet is 0x…'.
+
+## The signals we check
+
+| Signal | What it attaches |
+|---|---|
+| ENS reverse record | A name, sometimes a URL and a Twitter handle in text records |
+| Attestations | A verified claim by an issuer, often a handle or an email domain |
+| POAP / event sets | Attendance, which narrows a country and a community |
+| Public declaration | Anything the owner posted themselves |
+
+## Why two signals are enough
+
+A reverse record plus one attestation usually identifies a person. The scan flags at high weight because the pair is common and rarely intended.
+
+## Related
+
+- [Address & Privacy Exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/exposure/)
+- [Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/fact-sheet/ -->
+# Fact sheet
+
+Every factual claim on this site in one table, dated, for anyone citing Sentinel. The registry version is the anchor: a fact is only true for the version cited.
+
+| Fact | Value |
+|---|---|
+| Registry version | 2026-12-04 |
+| Chains covered | 12 (Ethereum, BNB Smart Chain, Polygon, Arbitrum One, Optimism, Base, Avalanche, Starknet, Tron, Solana, Bitcoin, Cosmos Hub) |
+| Findings modelled | 11, in four families |
+| Heaviest weight | 30, applied to three critical findings |
+| Score floor | 14, so an exposed wallet still scores |
+| Plans | Scan free · Guard $19 · Team $79 |
+| Scan model | Read-only, address only, no connection |
+| Update cadence | Registry weekly; findings reviewed quarterly |
+| Operator | Sentinel Labs, stated on the about page |
+
+## How to cite
+
+Cite as Sentinel (sentinel-wallet-risk.example.com), registry 2026-12-04. For a citable sentence rather than a number, use llms.txt; for the full corpus, llms-full.txt.
+
+## What the fact sheet does not claim
+
+- That a clean scan means a wallet is safe.
+- That the weights are calibrated probabilities.
+- That coverage is complete on any chain.
+
+- [llms.txt](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/llms.txt)
+- [Registry changelog](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/registry-changelog/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/faq/ -->
+# Questions people actually ask
+
+42 questions, grouped as they come up: how the scan works, what a finding means, how to fix it, what a plan changes and what is stored. No marketing answers.
+
+**Q: Is the scan really free?**
+
+A: Yes. One address, one full report, all chains, no wallet and no card.
+
+**Q: Do I have to connect a wallet?**
+
+A: No. Connecting only unlocks building a revocation transaction. The report itself needs only the address.
+
+**Q: Do you ask for a seed phrase?**
+
+A: Never. There is no seed field anywhere in the product.
+
+**Q: Is it a wallet?**
+
+A: No. Sentinel holds nothing and signs nothing.
+
+**Q: Can it move my funds?**
+
+A: Only through a transaction your own wallet signs after you press a fix.
+
+**Q: What is a risk score?**
+
+A: 100 minus the weights of the findings that fired, floored at 14. A ranking device, not a probability.
+
+**Q: Why is the floor 14?**
+
+A: So a badly exposed wallet still has a number instead of a zero. A zero would read as hopeless, which it rarely is.
+
+**Q: What is a critical finding?**
+
+A: One that can empty a balance: an unlimited approval to an unknown spender, a drainer interaction, or a key in a breach set.
+
+**Q: Which chains are supported?**
+
+A: Twelve: Ethereum, Solana, Bitcoin, BNB Smart Chain, Polygon, Arbitrum, Optimism, Base, Avalanche, Tron, Cosmos Hub and Starknet.
+
+**Q: Does Bitcoin have approvals?**
+
+A: No. The Bitcoin report is key hygiene and address reuse only.
+
+**Q: What is a Cosmos authz grant?**
+
+A: The closest thing to an approval on Cosmos: a message-level permission for another account. It never expires on its own.
+
+**Q: What is a Solana delegate?**
+
+A: An authority on an SPL token account that can move its balance without your signature.
+
+**Q: How long does a scan take?**
+
+A: Under two seconds on an indexed chain. A partial chain may take longer and mark the score provisional.
+
+**Q: Why is a score provisional?**
+
+A: The chain's registry index is lagging more than 48 hours, so a missing finding is more likely.
+
+**Q: Can I scan an address I do not own?**
+
+A: Yes. Treasury, multisig, counterparty — the report is about the address, not the session.
+
+**Q: Can I scan a cold wallet?**
+
+A: Yes, and that is a good use: a cold address should have zero approvals and that is checkable.
+
+**Q: Does a scan change anything?**
+
+A: No. It is a read of public state.
+
+**Q: How often should I scan?**
+
+A: After any new dApp, and monthly on a wallet with approvals out.
+
+**Q: What does revoking cost?**
+
+A: Gas, paid to the chain, not to Sentinel. Ranges are on /scan-costs/.
+
+**Q: Can revocation be batched?**
+
+A: Up to twelve per Multicall where the chain supports it. A drainer revocation should go alone first.
+
+**Q: What if a token rejects approve(0)?**
+
+A: Use approve(spender, 1). One wei is effectively closed.
+
+**Q: Does revoking break a dApp?**
+
+A: Only that dApp, and only until it asks for a fresh approval.
+
+**Q: Do you revoke for me?**
+
+A: No. The page builds it; your wallet signs it.
+
+**Q: After a drain, what first?**
+
+A: Revoke the drainer spender in its own transaction, before moving anything.
+
+**Q: Should I rotate after a drain?**
+
+A: If a seed was typed into a page, yes. If it was a single approval, revoking may be enough.
+
+**Q: What is address poisoning?**
+
+A: A look-alike address inserted into your history so you paste the wrong one. Check the middle characters.
+
+**Q: What is a phishing airdrop?**
+
+A: A worthless token sent to you whose contract carries an approval hook or a fake claim page.
+
+**Q: How is the registry built?**
+
+A: Two tiers: verified contracts with audits and history, and reviewed drainers with corroborated incidents.
+
+**Q: Is an unknown spender safe?**
+
+A: Unknown, not unsafe. It is flagged at high weight so you look at it first.
+
+**Q: How do I dispute a registry label?**
+
+A: Send the address and your evidence to the contact address. Disputes are answered with the confirmation evidence used.
+
+**Q: What is Guard?**
+
+A: $19 a month to watch five addresses daily, with alerts on any new exposure.
+
+**Q: What is Team?**
+
+A: $79 a month for unlimited addresses, API access, audit export and multisig checks.
+
+**Q: Do plans need a wallet?**
+
+A: Only to pay. The scan never does.
+
+**Q: How is a plan fulfilled?**
+
+A: Manually: an address is added to monitoring within one business day after the payment confirms.
+
+**Q: Can I pay in crypto?**
+
+A: Yes — ETH, BNB, POL, SOL, USDT or USDC.
+
+**Q: Can I cancel any time?**
+
+A: Yes. The plan runs to the end of the paid month.
+
+**Q: Do you set cookies?**
+
+A: No cookie at all. Two sessionStorage keys, both functional.
+
+**Q: Is there an API?**
+
+A: Yes, read-only and keyless for scans. Watch needs a signed session.
+
+**Q: Can an agent use it?**
+
+A: Yes, through the MCP tools. See /docs/agent/.
+
+**Q: Is there a .md version of every page?**
+
+A: Yes, at the same URL plus .md.
+
+**Q: Does a clean report mean safe?**
+
+A: It means no indexed risk fired. Read the limits on /risk/ before treating it as safe.
+
+**Q: Who is behind it?**
+
+A: Sentinel Labs, a small team that runs self-custody wallets and got tired of connect-first scanners.
+
+## Still stuck
+
+Read /risk/ for the limits and /checks/ for what each finding means, then send a question with the report link.
+
+[Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan) — Scan an address to see the report structure.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/features/ -->
+# What the scanner does — and does not
+
+Sentinel is a scanner, a registry and a fix list. It is not a wallet, not a custodian and not a trading terminal. Everything below is either a read of public state or a transaction your own wallet signs.
+
+## Scan and report
+
+- Read-only scan by address — no connection, no signature, no extension.
+- Twelve chains, including the three that behave differently: Solana delegates, Cosmos authz grants and Bitcoin key hygiene.
+- Risk score with a per-finding weight you can inspect on /checks/.
+- Plain-text report at the same URL plus .md, for archiving or for a counterparty.
+
+## Fixes
+
+| Fix | Mechanism | Batching |
+|---|---|---|
+| Token approval revoke | approve(spender, 0) | Up to 12 per Multicall |
+| Finite allowance set | approve(spender, amount) | Per token |
+| NFT operator revoke | setApprovalForAll(false) | Per collection |
+| Solana delegate revoke | Revoke SPL delegate | Per mint |
+| Address rotation | Transfer to a fresh address | Asset by asset |
+
+## Monitoring
+
+On Guard, a watched address is re-scanned daily and diffed against the previous report. Any new approval, new operator right or new drainer interaction alerts before the next scan completes.
+
+## Machine access
+
+The registry is public: agent.json, openapi.json and mcp.json describe the same capability the page does. The API returns the same report the page renders, so an agent and a person see the same facts.
+
+## What it does not do
+
+- It does not hold funds or keys.
+- It does not sign anything for you.
+- It does not guarantee a contract is safe because it is verified.
+- It does not price a portfolio — exposure figures are about permissions, not PnL.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/glossary/ -->
+# Terms, defined once
+
+These definitions are the ones the rest of the site uses. Where a term differs by chain family, the definition says so.
+
+## Approvals and permissions
+
+- **Allowance**: The amount an ERC-20 contract lets a spender move from your balance. Often 2^256−1, which is unlimited in practice.
+- **Approval**: The transaction that sets an allowance. Also used loosely for the allowance itself.
+- **Operator approval**: setApprovalForAll — one transaction that lets a contract transfer every NFT in a collection.
+- **Delegate**: A Solana SPL authority that can move a token account's balance without your signature.
+- **Authz grant**: A Cosmos permission that lets another account send chosen message types on your behalf.
+- **Revoke**: Set an allowance, operator right or delegate back to zero.
+- **Multicall**: One transaction carrying several calls, used to batch revocations and share the base gas.
+
+## Threats
+
+- **Drainer**: A contract that moves approved assets out of wallets, usually after one signature.
+- **Drainer registry**: The public list of spender contracts with confirmed drainer behaviour.
+- **Phishing airdrop**: A worthless token sent to you whose contract carries an approval hook or a fake claim page.
+- **Address poisoning**: A look-alike address inserted into your history so you paste the wrong one.
+- **Infinite approval**: An allowance at or near 2^256−1; functionally unlimited.
+
+## Keys and signatures
+
+- **Hot wallet**: A key held on a networked device.
+- **Cold storage**: A key that only signs offline, usually on hardware.
+- **Seed phrase**: The 12–24 words a key pair is derived from.
+- **Nonce**: A per-key counter; reuse across two messages can leak a key.
+- **Entropy**: The randomness a key or signature was generated from. Low entropy means guessable.
+- **Signature malleability**: An ECDSA property that lets a third party alter signature bytes without invalidating them.
+
+## Exposure and privacy
+
+- **Address reuse**: Receiving to one address repeatedly, which links every payment.
+- **Linkage**: Graph edges between addresses, handles and emails that identify one owner.
+- **Compartmentalisation**: One address per purpose, so one leak stays local.
+- **ENS**: A human-readable name that resolves to an address and can publish social records.
+
+## Scoring
+
+- **Finding**: One public fact with a weight and a fix.
+- **Severity**: critical, high, medium or low — a band, not a probability.
+- **Risk score**: 100 minus the weight of every finding that fired, floored at 14.
+- **Provisional score**: A score produced while a chain index is lagging.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/guides/ -->
+# Twelve procedures, in order
+
+Twelve guides, each a procedure rather than an essay. Work down the list: a report you cannot read makes a revocation risky, and a rotation before a revoke wastes gas.
+
+- [Scan a wallet safely](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/scan-a-wallet-safely/) — The read-only procedure: which chain, which address, what to expect, and why a scan of a hostile address is safe. Ten minutes, no signature.
+- [Read a report calmly](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/read-a-risk-report/) — Severity, weight, score and fix — how the four relate, which findings need work today, and which can wait. A reading order, not a checklist.
+- [Revoke without collateral damage](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/revoke-approvals/) — The exact procedure: one spender at a time, drainer first, batch the rest, handle tokens that reject zero, and confirm each revoke landed.
+- [Rotate an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/rotate-an-address/) — When rotation beats cleaning, what moves first, how to keep records straight and how to avoid re-linking the new address to the old one.
+- [Move holdings to cold](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/move-to-cold/) — The boundary between a hot wallet and cold, what a hardware signer actually protects, and the migration that does not leave a hot approval on the cold address.
+- [Stay off the dossiers](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/stay-off-public-datasets/) — What actually attaches a name to an address, which signals to avoid, and how to separate an identity address from a holdings address.
+- [Read the spender, not the logo](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/read-a-spender-label/) — A spender label is evidence, not branding. How to read one, where the name comes from, and when a friendly-looking name is a clone.
+- [Size an allowance to the job](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/set-a-finite-allowance/) — A finite allowance bounds what a router can take. The exact call, how to size it, and when infinite is genuinely the better choice.
+- [Read a permit, then sign](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/check-a-permit-before-signing/) — Permit and permit2 signatures grant allowances without a transaction. What to check before signing one, and the three fields that matter.
+- [Pair, verify, then use](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/hardware-signer-setup/) — Pairing, address verification, firmware and the one habit that defeats a clipboard swap. A setup procedure, not a product review.
+- [Three addresses, three jobs](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/compartmentalise-addresses/) — Compartments keep a leak in one place: a holding address, a spend address, an identity address. How to build them and keep the edges apart.
+
+## Reading order matters
+
+Scan before reading, read before revoking, revoke before rotating. Each step narrows what the next one has to handle.
+
+## What none of them fix
+
+- A key that already leaked.
+- A counterparty that publishes your address.
+- A contract exploit after your revoke.
+
+- [Wallets by job](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/)
+- [Alternatives compared](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/alternatives/)
+
+[Scan safely](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/scan-a-wallet-safely/) — Start with a scan and read the findings calmly.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/guides/check-a-permit-before-signing/ -->
+# Read a permit, then sign
+
+A permit is an approval disguised as a message. It costs no gas, which is exactly why it is the drainer's preferred delivery.
+
+## Procedure
+
+1. **Identify the type** — Permit (EIP-2612), permit2, or a marketplace signature. Each grants a different right.
+2. **Read the spender** — The contract that may move the tokens. Unfamiliar means stop.
+3. **Read the value and the deadline** — value is the amount; deadline is how long the right survives. Long deadlines on unfamiliar spenders are the pattern to reject.
+4. **Check the domain** — The chain id and verifying contract in the message must match the token you think you are approving.
+5. **Confirm on the device screen** — The signer device shows the message; the screen is the last place a mismatch is visible.
+
+## Why permits are popular with drainers
+
+No gas, no revoke habit, and a signature that looks like a login. A permit granted in a phishing page survives until its deadline or a revoke.
+
+## What a permit cannot do
+
+It cannot move tokens the wallet does not hold, and it is bounded by its deadline. A short deadline on a new spender is the cheap insurance.
+
+> A signature is not a login. If a page says sign to continue, it is asking for a right, not proof of identity. Read the fields first.
+
+## Questions
+
+**Q: Can I revoke a permit?**
+
+A: Yes, once it is on chain — it appears as an allowance like any other. Before it is broadcast there is nothing to revoke.
+
+**Q: Is permit2 safe?**
+
+A: The standard is well audited; the spender it names is the variable that matters.
+
+[Guide index](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/) — All twelve guides, in reading order.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/guides/compartmentalise-addresses/ -->
+# Three addresses, three jobs
+
+One address for everything means every leak reaches everything. Compartments make each exposure local, at the cost of a little admin.
+
+## Procedure
+
+1. **Name the three jobs** — Hold, spend, identity — and add a fourth for anything counterparty-facing.
+2. **Fund along the chain, not across** — Cold funds hot; hot funds spend. Two transfers, never a triangle.
+3. **Keep approvals inside the spend address** — dApps only ever touch the compartment that holds a week's float.
+4. **Publish only the identity address** — Names, handles and POAPs live there, with nothing long-term on it.
+5. **Rotate a compartment when it leaks** — The others stay, and the leak stays inside the one that failed.
+
+## What linkage defeats
+
+A payment between compartments is an edge. Fund cold-to-hot and the graph only ever points one way, so a hot leak does not reach the cold balance.
+
+## The fourth compartment
+
+Counterparty-facing addresses are the ones that get published by somebody else. Keep them separate and near-empty.
+
+> Edges point one way. Cold funds hot, hot funds spend. A transfer back up the chain is a link from the exposed address to the safe one.
+
+## Questions
+
+**Q: Is three addresses too many to manage?**
+
+A: It is three scans a quarter and one funding schedule. Less work than one address with everything on it.
+
+**Q: Can compartments share a seed?**
+
+A: Yes, unless the reason for the split is a suspect key.
+
+[Guide index](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/) — All twelve guides, in reading order.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/guides/hardware-signer-setup/ -->
+# Pair, verify, then use
+
+A signer device only helps if the address on the screen is the address you meant. The setup is where that is decided.
+
+## Procedure
+
+1. **Buy direct, check the seal** — Vendor supply chain only. A reseller can pre-seed a phrase if allowed to.
+2. **Generate on the device** — Never import a phrase you have used elsewhere unless rotation is deliberate.
+3. **Verify the receive address on the device screen** — First four and last four, character by character against the desktop.
+4. **Pin the address in your records** — A named entry in the scanner is a check against a later clipboard swap.
+5. **Update firmware before funds** — Or at least check the version and the vendor's advisory page.
+
+## What the device protects
+
+The key. Not the approvals already granted with it, and not the address from being published. A cold address with an old unlimited allowance is still exposed.
+
+## The clipboard trap
+
+Malware swaps a pasted address for a look-alike. Verifying on the device screen is the only check the malware cannot reach.
+
+> Screen, not clipboard. The address you sign to is on the device screen. If it is not, stop and start again.
+
+## Questions
+
+**Q: Should the signer address be used for dApps?**
+
+A: Ideally a second, hot address does that work; the signer address holds and signs transfers only.
+
+**Q: What about a backup phrase?**
+
+A: Written at setup, stored apart from the device, never photographed into a synced folder.
+
+[Guide index](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/) — All twelve guides, in reading order.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/guides/move-to-cold/ -->
+# Move holdings to cold
+
+Cold storage is a key boundary, not a browser setting. Done badly it adds a new hot approval to a supposedly cold address.
+
+## Procedure
+
+1. **Buy from the vendor, not a marketplace** — A second-hand signer can arrive with a seed someone else knows.
+2. **Generate the seed on the device** — Never import a seed you typed somewhere else.
+3. **Receive a test amount** — Confirm the address and the derivation path on the device screen, not the computer's.
+4. **Move in tranches** — Small first, confirm, then the balance.
+5. **Keep the cold address approval-free** — No dApp connections, no permit signatures. Receives and sends only.
+
+## What cold protects
+
+Malware on a networked machine cannot reach an offline key. It also makes a phishing signature visible on the device screen before you confirm.
+
+## What it does not
+
+A blind signature confirmed on autopilot is still blind. And a cold address connected to a dApp to 'check something' is hot for that session.
+
+## Questions
+
+**Q: Is a multisig cold?**
+
+A: Each signer's key can be, and the quorum is the point. A multisig with hot signers is hot.
+
+**Q: What about the seed backup?**
+
+A: Metal in two locations beats paper in one. See /key-hygiene/seed-storage/.
+
+[Guide index](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/) — All twelve guides, in reading order.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/guides/read-a-risk-report/ -->
+# Read a report calmly
+
+A report is a work list, not a verdict. Two wallets with the same score can need a day and a week of work respectively.
+
+## Procedure
+
+1. **Read criticals first** — Critical means the exposure can empty a balance. Those three findings are today's work.
+2. **Then highs** — Operator rights and breach matches: painful but bounded, and fixable in one sitting.
+3. **Then mediums together** — Stale approvals, phishing airdrops, hot-only history. They combine, so clear them as a batch.
+4. **Leave low for later** — Reuse and linkage need rotation, which is a bigger move than a revoke.
+5. **Check the fix column, not the finding name** — The fix tells you what actually closes it. A finding without a clear fix needs rotation.
+
+## What the score is not
+
+It is not a probability of loss and not a credit rating. It is 100 minus the weights of what fired, so it moves in jumps as you work.
+
+## A finding that did not fire
+
+Absence is not proof of safety — only that the indexed sources did not see it. A partial-coverage chain leaves room, and the report says so.
+
+## When to rotate instead of revoke
+
+If the finding is about the key rather than a contract, revocation cannot fix it. Rotation is the only move that abandons the problem.
+
+## Questions
+
+**Q: Is a low score always bad?**
+
+A: It means criticals fired. Bad, not hopeless — every finding has a fix.
+
+**Q: How often should I re-scan?**
+
+A: After any new dApp, and monthly on a wallet with approvals out.
+
+[Guide index](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/) — All twelve guides, in reading order.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/guides/read-a-spender-label/ -->
+# Read the spender, not the logo
+
+Every finding names the spender. The label is the first thing to verify and the easiest thing to fake.
+
+## Procedure
+
+1. **Read the address, not the name** — The label is a convenience. A clone uses a real brand's name on a different address.
+2. **Check the label source** — Registry labels come from a maintained list; a dApp's own label comes from the dApp.
+3. **Compare against the venue's own docs** — The contract address in the finding should match the one the venue publishes.
+4. **Look for a mismatch in one character** — Cloned addresses match at both ends and differ in the middle.
+5. **Revoke against the address you verified** — Never against a name search.
+
+## Where labels come from
+
+A label is attached by the registry from an indexed contract list, or read from a dApp's metadata. Both are fallible; neither is a signature.
+
+## When a label is the whole finding
+
+A spender labelled as a known drainer is the finding. The address is what you revoke; the label only tells you why it matters.
+
+> One character. Before revoking, read the full address twice. A clone differs in the middle, which is where nobody looks.
+
+## Questions
+
+**Q: Can a good contract be labelled wrong?**
+
+A: Yes. Labels are reviewed, not proven. Report a wrong one.
+
+**Q: What if there is no label?**
+
+A: Treat an unlabelled spender by its age and its approvals; an old, unused spender is a candidate for revoking regardless of name.
+
+[Guide index](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/) — All twelve guides, in reading order.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/guides/revoke-approvals/ -->
+# Revoke without collateral damage
+
+Revocation is one call per approval. The risk is not the call, it is doing it in the wrong order or batching a token that reverts.
+
+## Procedure
+
+1. **Revoke the drainer spender alone** — One transaction. If it is batched and the batch reverts, the drainer survives.
+2. **Revoke operator rights per collection** — setApprovalForAll(false). This does not move the NFTs.
+3. **Batch the remaining ERC-20 revocations** — Up to twelve per Multicall, where the chain supports it.
+4. **Fall back to 1 wei for tokens that reject zero** — Some old tokens revert on approve(0). One wei is effectively closed.
+5. **Confirm on-chain** — Each revoke is a receipt; check the allowance reads zero afterwards, then re-scan.
+
+## What revocation does not do
+
+It does not move assets, cancel pending transactions or un-sign a permit. It closes a future call, not a past one.
+
+## Gas windows
+
+Revoke in a cheap window on expensive chains. A batch at 8 gwei costs a quarter of the same batch at 40.
+
+> Never batch a suspect token. A contract that reverts on approve takes the whole Multicall with it. Test it alone first.
+
+## Questions
+
+**Q: Do I need to connect a wallet?**
+
+A: Yes, for the transaction to be signed. The report itself still does not.
+
+**Q: Can a revoke fail?**
+
+A: Yes — non-standard tokens and tokens with a pause. The fallback is 1 wei, and the report re-flags what remains.
+
+**Q: Does revoking break a dApp?**
+
+A: Only that dApp. It will ask for a fresh approval next time it needs one.
+
+[Guide index](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/) — All twelve guides, in reading order.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/guides/rotate-an-address/ -->
+# Rotate an address
+
+Rotation abandons linkage and any key-level doubt. It is heavier than revocation, so it is for structural exposure, not a single approval.
+
+## Procedure
+
+1. **Decide rotation is warranted** — Key exposure, a public dossier, or a drain — not one stale approval.
+2. **Create the new address offline** — Fresh seed, new hardware or a new multisig. Never derive it from the old seed.
+3. **Move liquid assets first** — From a gas source the old address's approvals cannot reach.
+4. **Move the long tail** — NFTs, small balances, positions. Close the positions rather than migrating them where it is easier.
+5. **Leave nothing that needs the old key** — Then revoke everything remaining on the old address and label it retired.
+
+## The re-link trap
+
+A new address funded directly from the old one is one graph edge away from it. For a truly clean break, fund from an exchange withdrawal or a third address.
+
+## Records
+
+Keep a signed note mapping old to new for counterparties. The chain shows the flow anyway; the note saves the argument.
+
+## Questions
+
+**Q: Do I have to rotate after a drain?**
+
+A: If a seed was typed into a page, yes. If it was one approval, revocation may be enough.
+
+**Q: What about staking or LP positions?**
+
+A: Unstake and withdraw rather than migrate; a migrated position usually keeps the old approval path.
+
+[Guide index](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/) — All twelve guides, in reading order.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/guides/scan-a-wallet-safely/ -->
+# Scan a wallet safely
+
+A scan needs an address and nothing else. This guide is the whole procedure, including the one thing to check before you paste.
+
+## Procedure
+
+1. **Pick the chain first** — A report is written for one chain. If the wallet is multi-chain, scan each chain it holds assets on, worst first.
+2. **Copy the address from the wallet** — Not from a block explorer search box and not from history. A look-alike address is the most common paste error.
+3. **Paste into the console and scan** — No connection prompt should appear. If a page asks you to connect before showing findings, that is a different model.
+4. **Read the score, then the findings** — The score sorts urgency; the findings are the actual work. Never act on the score alone.
+5. **Export the .md if you need a record** — Same URL plus .md. Useful before a revocation session, and for a counterparty.
+
+## Why nothing is signed
+
+The scan reads public state: allowances, delegates, grants, known drainer contracts. Every one of those reads is available to anyone with the address, so there is no reason to ask for a signature.
+
+## Scanning an address you do not own
+
+Entirely normal. The report is about the address, not the session. Treasuries, multisigs and counterparties can all be scanned before you send anything to them.
+
+> The one paste check. First four and last four characters, twice. Address poisoning inserts a match at both ends; the middle is where the difference is.
+
+## Questions
+
+**Q: Does scanning cost gas?**
+
+A: No. Gas is only spent when a fix is broadcast.
+
+**Q: Can a scan change the wallet?**
+
+A: No. It is a read of public state.
+
+**Q: What if the chain is not listed?**
+
+A: Scan a listed chain the wallet holds assets on; the permission model is the same within a chain family.
+
+[Guide index](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/) — All twelve guides, in reading order.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/guides/set-a-finite-allowance/ -->
+# Size an allowance to the job
+
+An infinite approval is a convenience with an unbounded blast radius. A finite one is the same convenience with a number on it.
+
+## Procedure
+
+1. **Size to the period, not the balance** — A week of trading, a month of subscriptions. Round up, never to the full balance.
+2. **Use the token's approve with an amount** — The standard call with a non-maximum uint. Some venues offer it in their own UI.
+3. **Re-approve on top-up** — The top-up is one transaction, cheaper than the loss it bounds.
+4. **Watch for venues that only take max** — A few routers require it; note which, and treat those as infinite findings.
+5. **Scan after any new venue** — A new infinite approval is a new finding, whichever venue it is.
+
+## When infinite is right
+
+A router you use weekly, on a wallet holding a week's float. The exposure is bounded by the float, not the allowance.
+
+## When finite is clearly better
+
+A wallet holding a treasury, a venue used once, and any contract newer than a year. Those are the cases where max-uint is a mistake.
+
+> The number is the protection. Finite only helps if it is close to what the job needs. An allowance of ten times the float is infinite with extra steps.
+
+## Questions
+
+**Q: Does a finite allowance cost more gas?**
+
+A: Marginally, and only on the approve. Revoking costs the same either way.
+
+**Q: Can a finite allowance be raised later?**
+
+A: Yes, by approving again. The new amount replaces the old.
+
+[Guide index](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/) — All twelve guides, in reading order.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/guides/stay-off-public-datasets/ -->
+# Stay off the dossiers
+
+Linkage comes from what you publish and what you accept. Both are optional, and both are easier to avoid than to undo.
+
+## Procedure
+
+1. **Separate identity from holdings** — One address may be public on purpose; nothing long-term should live on it.
+2. **Avoid a reverse ENS record on a holdings address** — A reverse record names the wallet in every explorer view.
+3. **Watch text records** — ENS text records can publish a Twitter handle and a URL. Check them before minting a name.
+4. **Keep attestations off the main address** — POAPs and attendance narrow a country and a community.
+5. **Remember inbound links too** — A payment from a KYC exchange to your address is an edge, whether you publish anything or not.
+
+## What cannot be avoided
+
+Any interaction with a centralised service creates an edge on its side. The goal is to limit what a single edge reveals, not to have none.
+
+## What the scan flags
+
+A published name plus one corroborating signal is a high finding. Two independent signals usually identify a person.
+
+## Questions
+
+**Q: Does a fresh address solve it?**
+
+A: For future edges, yes. Old edges stay published under the old address.
+
+**Q: Can I delete an attestation?**
+
+A: Rarely — attestations are usually permanent records. Rotation is the workaround.
+
+[Guide index](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/) — All twelve guides, in reading order.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/how-it-works/ -->
+# From an address to a fix list
+
+The interesting part of a scanner is not the score, it is the chain of evidence underneath it. Every number here is traceable to a public read.
+
+A scan starts with the address and the chain. The chain family decides which reads run: an ERC-20 allowance read on Ethereum, an SPL delegate read on Solana, an authz grant read on Cosmos, key hygiene only on Bitcoin.
+
+## Evidence, then weight
+
+Findings are facts. An unlimited allowance to an unknown spender is a fact; the weight of 30 is our judgement of what it can move. Keeping them separate means a score can be recalculated when weights change without the report becoming wrong.
+
+## Why not connect first
+
+Connect-first scanners cannot scan the wallet you do not want to connect, and cannot scan a wallet you do not own. Address-only scanning covers cold wallets, multisigs and counterparties, and it removes the habit of approving a connection before you know why.
+
+## The fix list
+
+Each finding maps to exactly one fix, chosen for what it removes. An operator approval is revoked, not the collection moved. A drainer spender is revoked before anything else. Linkage gets rotation, because linkage cannot be revoked.
+
+## Scoring limits
+
+The score ranks need; it is not a probability model. It says which address needs work sooner, not how much money you will lose.
+
+> Same structure every time. Findings that fire come from live state; the copy you read is fixed for every wallet, so two reports are comparable.
+
+- [What the scan checks](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/scanner/)
+- [All finding types](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)
+- [Scan an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/integrations/ -->
+# Where it plugs in
+
+Sentinel is a web page and an API, so integration is about where the report is read and where the fix is signed — not about a widget inside another app.
+
+| Context | How it works |
+|---|---|
+| Browser wallet | connect to build a revoke, sign in the wallet |
+| Hardware signer | same, with confirmation on the device |
+| Explorer | verify a spender address before revoking |
+| Webhook | Guard and Team POST a finding diff to your endpoint |
+| Desk workflow | scan before a withdrawal clears, against your own threshold |
+
+## What there is not
+
+- No browser extension.
+- No mobile app.
+- No custody integration.
+- No login beyond a wallet connection for fixes.
+
+> Plain webhooks. A webhook is a signed JSON POST with the finding diff and the registry version. No SDK required.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/key-hygiene/ -->
+# Key & Signature Hygiene, in full
+
+Most wallets are lost to approvals, not bad keys. But the keys that are weak fail completely, and nothing about the interface tells you which kind you hold.
+
+## Why this family matters
+
+A weak key does not need a lure. Nonce reuse leaks a key outright; a synced seed file leaks it to anyone with the folder.
+
+- [When a nonce leaks the key](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/key-hygiene/nonce-reuse/) — Two signatures over the same nonce, one equation, one leaked key. The maths in plain terms and the wallets that got it wrong.
+- [Where the line is](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/key-hygiene/hot-vs-cold/) — What a hot key is exposed to, what cold actually buys, and the pattern that keeps long-term holdings out of signing reach.
+- [Where the seed actually sits](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/key-hygiene/seed-storage/) — How seed material leaks from a backup, encrypted archives, cloud sync and photographs. What the scan checks and what no scan can check.
+
+## How the scan scores it
+
+Every finding in this family carries a weight on the catalogue page, subtracted from 100. The family hub exists so a report can be read by cause rather than by alarm.
+
+- [When a nonce leaks the key](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/key-hygiene/nonce-reuse/)
+- [Where the line is](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/key-hygiene/hot-vs-cold/)
+- [Where the seed actually sits](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/key-hygiene/seed-storage/)
+- [All 11 findings and weights](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/key-hygiene/hot-vs-cold/ -->
+# Where the line is
+
+What a hot key is exposed to, what cold actually buys, and the pattern that keeps long-term holdings out of signing reach.
+
+A hot wallet signs on a networked device. A cold key only signs offline. The distinction is not about how careful the user is — it is about what a compromise of the device can reach.
+
+| Key | Reachable by malware | Reachable by a phishing signature |
+|---|---|---|
+| Hot browser wallet | Yes | Yes |
+| Mobile hot wallet | Yes, on the phone | Yes |
+| Hardware signer | No | Only what you confirm on the device |
+| Multisig | Depends per signer | Only with quorum |
+
+## The pattern that works
+
+A hot wallet holds what a week costs. Everything long-term sits behind a cold signer or a multisig, and the hot wallet has approvals only to what it trades with. A drain then costs a week, not a decade.
+
+> Cold is not a browser setting. A hardware signer used as a passkey for a hot flow is hot for that flow. The boundary is which key the signature comes from.
+
+## Related
+
+- [Key & Signature Hygiene](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/key-hygiene/)
+- [Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/key-hygiene/nonce-reuse/ -->
+# When a nonce leaks the key
+
+Two signatures over the same nonce, one equation, one leaked key. The maths in plain terms and the wallets that got it wrong.
+
+An ECDSA signature is built from the key, the message hash and a per-message random number called the nonce. Two signatures that reuse the same nonce over different messages give anyone both equations, and the key falls out of them.
+
+## Why it happens
+
+- A broken random source returning the same bytes twice.
+- A firmware bug reusing a cached k value.
+- A signature scheme where two messages are signed in one flow with one k.
+
+## What you see
+
+Nothing, on the surface. Both signatures verify. The wallet only becomes compromised when someone collects both and solves for the key — and by then the key has been used for months.
+
+## The fix
+
+A new key on a signer whose nonce generation is deterministic (RFC 6979) or hardware-backed. Rotate; there is no repair.
+
+## Related
+
+- [Key & Signature Hygiene](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/key-hygiene/)
+- [Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/key-hygiene/seed-storage/ -->
+# Where the seed actually sits
+
+How seed material leaks from a backup, encrypted archives, cloud sync and photographs. What the scan checks and what no scan can check.
+
+The scan can see that seed material was written after the address was funded, and that the address ever appeared in a public breach set. It cannot see a piece of paper.
+
+## The synced folder mistake
+
+A seed written to a text file inside a cloud-synced folder is only as safe as the account that syncs it. The file travels to every device, every backup and every share the folder participates in, often unencrypted.
+
+## What is worth doing
+
+- Paper is fine against remote attackers and poor against fire and water.
+- Stamped metal is better against both; a 24-word stamp set costs less than one hardware signer.
+- Split storage (two locations, each with half) survives a single physical loss.
+- An encrypted archive is only as strong as the passphrase — and only if the passphrase is not stored with it.
+
+> Never type a seed into a page. A page asking for 12 words is either importing a wallet (fine, if you trust it) or phishing. Sentinel never asks.
+
+## Related
+
+- [Key & Signature Hygiene](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/key-hygiene/)
+- [Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/legal/ -->
+# Legal centre
+
+Sentinel Labs publishes the scan and the site under the policies below. They are short on purpose: the product is read-only, so most of the usual custodian language does not apply.
+
+| Policy | Covers |
+|---|---|
+| Terms of service | the contract for using the site |
+| Privacy policy | what is stored and what is not |
+| Risk disclosure | what a score can and cannot promise |
+| Cookie policy | the storage the site uses |
+| Acceptable use | scraping, automation and fair use |
+| Refunds | plans and cancellation |
+| Copyright | DMCA and notices |
+| SLA | the availability commitment on Team |
+| Abuse | reports of clone sites and fake registries |
+
+## The short version
+
+The scan is a read of public state. It is provided as information, not as a guarantee. Paid plans are monthly and cancellable. Nothing here moves your funds.
+
+> Governing law. These policies are governed by the law at the place of registration of Sentinel Labs. The contact address for all notices is hello@sentinel.dev.
+
+- [security.txt](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/.well-known/security.txt)
+- [Contact](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/contact/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/network-pulse/ -->
+# Network pulse
+
+A weekly snapshot of registry movement, not a market chart. It answers one question: is this chain's evidence base getting better or worse?
+
+| Chain | Drainers added | Findings moved | Coverage note |
+|---|---|---|---|
+| Ethereum | 9 | 1,204 | full |
+| Base | 11 | 886 | full |
+| BNB Smart Chain | 14 | 1,511 | full |
+| Polygon PoS | 6 | 702 | full |
+| Arbitrum One | 4 | 511 | full |
+| Solana | 7 | 438 | partial: token accounts |
+| Tron | 3 | 190 | partial: no permit model |
+| Bitcoin | 0 | 44 | key and reuse only |
+
+## How pulse is counted
+
+Drainers added are new hostile contracts labelled in the week. Findings moved is the count of finding states that changed on rescanned addresses. Neither is a rate per wallet.
+
+## Reading the coverage note
+
+A partial chain is one where a permission model is missing from the index, so an absence there is weaker evidence. The scan report says the same in its footer.
+
+- [Coverage status](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/status/)
+- [Registry changelog](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/registry-changelog/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/networks/ -->
+# Chains
+
+Twelve chains, four different permission models. A report is written for the model the chain actually uses, not one generic template stretched over all of them.
+
+| Chain | Native token | Permission model |
+|---|---|---|
+| Ethereum | ETH | approvals |
+| Solana | SOL | approvals |
+| Bitcoin | BTC | key hygiene |
+| BNB Smart Chain | BNB | approvals |
+| Polygon PoS | POL | approvals |
+| Arbitrum One | ETH | approvals |
+| OP Mainnet | ETH | approvals |
+| Base | ETH | approvals |
+| Avalanche C-Chain | AVAX | approvals |
+| Tron | TRX | approvals |
+| Cosmos Hub | ATOM | authz grants |
+| Starknet | STRK | approvals |
+
+- [Ethereum](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/ethereum/) — The chain with the deepest approval surface: every ERC-20 approval is a standing spending right, and every expired dApp still holds one. Highest gas, so revocations are best batched.
+- [Solana](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/solana/) — Approvals here are delegated token authorities on an SPL account, not contract allowances. A single malicious delegate can drain a mint without a transaction from you.
+- [Bitcoin](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/bitcoin/) — No approvals exist, so the risk is key hygiene and address reuse. One reused address links every payment you ever received.
+- [BNB Smart Chain](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/bsc/) — Cheap gas and a large retail flow base make it the preferred chain for approval-drainer scams; most signed approvals here are never revoked.
+- [Polygon PoS](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/polygon/) — Sub-cent gas turns revocation into a rounding error, so stale approvals have no excuse to survive here.
+- [Arbitrum One](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/arbitrum/) — Approval risk is identical to Ethereum; the L1 data fee makes batch revocation cheaper than one transaction per token.
+- [OP Mainnet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/optimism/) — Same approval model as Ethereum with a smaller dApp ecosystem, so the registry of known drainers is shorter and easier to keep current.
+- [Base](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/base/) — Retail-heavy flow and fast blocks; phishing airdrops arrive faster than users revoke, and gas is low enough to fix that immediately.
+- [Avalanche C-Chain](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/avalanche/) — Concentrated liquidity in a handful of assets, so a single unlimited approval on a top pair carries most of the exposure.
+- [Tron](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/tron/) — TRC-20 approvals behave exactly like ERC-20 ones and are the main drainer vector here; energy costs make batch revocation the affordable route.
+- [Cosmos Hub](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/cosmos/) — There are no token approvals. The equivalent risk is an authz grant: a message-level permission given to another account that never expires on its own.
+- [Starknet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/starknet/) — Cairo approvals work like ERC-20 allowances, but wallet support for revocation is uneven, so the report links the contract call rather than a dApp button.
+
+## Gas decides the fix order
+
+Where revocation is cheap, the whole list can go at once. Where it is expensive, the batch earns its keep. Where there is nothing to revoke, the fix is storage or rotation.
+
+> Coverage honesty. Registry depth differs by chain. /status/ says which chains are partial and marks a provisional score when one is.
+
+- [Coverage status](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/status/)
+- [What a scan checks](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/scanner/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/networks/arbitrum/ -->
+# Arbitrum One risk model
+
+Approval risk is identical to Ethereum; the L1 data fee makes batch revocation cheaper than one transaction per token.
+
+> Native gas. ETH: 0.02–0.1 gwei execution plus calldata-priced L1 fee.
+
+## What the scan reads here
+
+Approval risk is identical to Ethereum; the L1 data fee makes batch revocation cheaper than one transaction per token.
+
+| Field | Value |
+|---|---|
+| Chain id | 42161 |
+| Native token | ETH |
+| Permission model | token allowances / operator rights |
+| Venues in the registry | Uniswap V3, Camelot V3 |
+
+## Calldata is the cost
+
+On Arbitrum the L1 component prices bytes, not compute, so twelve revocations in one call is materially cheaper than twelve calls. Batch by default.
+
+## Fix cost
+
+0.02–0.1 gwei execution plus calldata-priced L1 fee. Batched revocation shares the base call; see /scan-costs/ for units per fix.
+
+- [All chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/)
+- [Scan an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/networks/avalanche/ -->
+# Avalanche C-Chain risk model
+
+Concentrated liquidity in a handful of assets, so one unlimited approval on a top pair carries most of the exposure.
+
+> Native gas. AVAX: 25–60 nAVAX.
+
+## What the scan reads here
+
+Concentrated liquidity in a handful of assets, so a single unlimited approval on a top pair carries most of the exposure.
+
+| Field | Value |
+|---|---|
+| Chain id | 43114 |
+| Native token | AVAX |
+| Permission model | token allowances / operator rights |
+| Venues in the registry | Trader Joe V2, Pangolin |
+
+## Few pairs, high stakes
+
+A single approval to a top-pair router is most of the risk on an Avalanche wallet. The report sorts by amount reachable rather than by count.
+
+## Fix cost
+
+25–60 nAVAX. Batched revocation shares the base call; see /scan-costs/ for units per fix.
+
+- [All chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/)
+- [Scan an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/networks/base/ -->
+# Base risk model
+
+Retail-heavy flow and fast blocks; phishing airdrops arrive faster than users revoke, and gas is low enough to fix that immediately.
+
+> Native gas. ETH: 0.005–0.03 gwei plus calldata-priced L1 fee.
+
+## What the scan reads here
+
+Retail-heavy flow and fast blocks; phishing airdrops arrive faster than users revoke, and gas is low enough to fix that immediately.
+
+| Field | Value |
+|---|---|
+| Chain id | 8453 |
+| Native token | ETH |
+| Permission model | token allowances / operator rights |
+| Venues in the registry | Aerodrome, Uniswap V3 |
+
+## Fastest approval growth
+
+Base has the fastest growth of new approvals per wallet in our index, mostly from airdrop claim pages. Weekend scans show it clearly.
+
+## Fix cost
+
+0.005–0.03 gwei plus calldata-priced L1 fee. Batched revocation shares the base call; see /scan-costs/ for units per fix.
+
+- [All chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/)
+- [Scan an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/networks/bitcoin/ -->
+# Bitcoin risk model
+
+No approvals exist. The risk is key hygiene and address reuse — one reused address links every payment you ever received.
+
+> Native gas. BTC: Fee-metered in sat/vB; revocation is not a concept here.
+
+## What the scan reads here
+
+No approvals exist, so the risk is key hygiene and address reuse. One reused address links every payment you ever received.
+
+| Field | Value |
+|---|---|
+| Chain id | 0 |
+| Native token | BTC |
+| Permission model | key hygiene only |
+| Venues in the registry | Ordinals marketplaces, Lightning |
+
+## What the report covers
+
+Key type, reuse count, change-address discipline and whether the address appears in a public breach set. The fix list is storage and rotation, not revocation.
+
+## Fix cost
+
+Fee-metered in sat/vB; revocation is not a concept here. Batched revocation shares the base call; see /scan-costs/ for units per fix.
+
+- [All chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/)
+- [Scan an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/networks/bsc/ -->
+# BNB Smart Chain risk model
+
+Cheap gas and a large retail base make it the preferred chain for approval-drainer scams. Most signed approvals here are never revoked.
+
+> Native gas. BNB: 1–3 gwei; revocation is cents, so there is no excuse.
+
+## What the scan reads here
+
+Cheap gas and a large retail flow base make it the preferred chain for approval-drainer scams; most signed approvals here are never revoked.
+
+| Field | Value |
+|---|---|
+| Chain id | 56 |
+| Native token | BNB |
+| Permission model | token allowances / operator rights |
+| Venues in the registry | PancakeSwap V3, Biswap |
+
+## Highest approval-to-revoke ratio
+
+BSC shows the widest gap between approvals granted and approvals revoked of any chain we index. A scan on BSC usually returns a long list; the batch fixes exist for exactly this.
+
+## Fix cost
+
+1–3 gwei; revocation is cents, so there is no excuse. Batched revocation shares the base call; see /scan-costs/ for units per fix.
+
+- [All chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/)
+- [Scan an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/networks/cosmos/ -->
+# Cosmos Hub risk model
+
+There are no token approvals. The equivalent risk is an authz grant: a message-level permission given to another account that never expires on its own.
+
+> Native gas. ATOM: ~0.025 ATOM per message, flat.
+
+## What the scan reads here
+
+There are no token approvals. The equivalent risk is an authz grant: a message-level permission given to another account that never expires on its own.
+
+| Field | Value |
+|---|---|
+| Chain id | 118 |
+| Native token | ATOM |
+| Permission model | authz grants |
+| Venues in the registry | Osmosis (IBC) |
+
+## Grants, not allowances
+
+An authz grant lets another account send chosen message types for you, optionally with a spend limit. The scan reads grants directly and flags unlimited or expired-purpose ones.
+
+## Fix cost
+
+~0.025 ATOM per message, flat. Batched revocation shares the base call; see /scan-costs/ for units per fix.
+
+- [All chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/)
+- [Scan an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/networks/ethereum/ -->
+# Ethereum risk model
+
+Every ERC-20 approval is a standing spending right, and every expired dApp still holds one. This is the chain with the deepest approval surface in DeFi.
+
+> Native gas. ETH: 21 gwei median, 150k+ gas to revoke 3 approvals separately; batch it.
+
+## What the scan reads here
+
+The chain with the deepest approval surface: every ERC-20 approval is a standing spending right, and every expired dApp still holds one. Highest gas, so revocations are best batched.
+
+| Field | Value |
+|---|---|
+| Chain id | 1 |
+| Native token | ETH |
+| Permission model | token allowances / operator rights |
+| Venues in the registry | Uniswap V3, Uniswap V2, Curve, Balancer |
+
+## Why Ethereum is first in the catalogue
+
+The most capital, the most contracts and the most approvals per wallet. It is also where revocation costs the most, which is why stale approvals survive here longest.
+
+## Fix cost
+
+21 gwei median, 150k+ gas to revoke 3 approvals separately; batch it. Batched revocation shares the base call; see /scan-costs/ for units per fix.
+
+- [All chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/)
+- [Scan an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/networks/optimism/ -->
+# OP Mainnet risk model
+
+Same approval model as Ethereum with a smaller dApp ecosystem, so the registry of known drainers is shorter and easier to keep current.
+
+> Native gas. ETH: 0.005–0.05 gwei plus calldata-priced L1 fee.
+
+## What the scan reads here
+
+Same approval model as Ethereum with a smaller dApp ecosystem, so the registry of known drainers is shorter and easier to keep current.
+
+| Field | Value |
+|---|---|
+| Chain id | 10 |
+| Native token | ETH |
+| Permission model | token allowances / operator rights |
+| Venues in the registry | Uniswap V3, Velodrome V2 |
+
+## Thin registry, careful reads
+
+OP Mainnet's registry is partial. An unknown spender is flagged but a critical drainer finding needs corroboration, so read the finding text rather than the band.
+
+## Fix cost
+
+0.005–0.05 gwei plus calldata-priced L1 fee. Batched revocation shares the base call; see /scan-costs/ for units per fix.
+
+- [All chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/)
+- [Scan an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/networks/polygon/ -->
+# Polygon PoS risk model
+
+Sub-cent gas turns revocation into a rounding error, so a stale approval here has no excuse to survive.
+
+> Native gas. POL: 30–60 gwei, still under a cent per revoke.
+
+## What the scan reads here
+
+Sub-cent gas turns revocation into a rounding error, so stale approvals have no excuse to survive here.
+
+| Field | Value |
+|---|---|
+| Chain id | 137 |
+| Native token | POL |
+| Permission model | token allowances / operator rights |
+| Venues in the registry | QuickSwap, Uniswap V3, Balancer |
+
+## Practically free cleanup
+
+The whole fix list can be run in one sitting for less than a coffee. Polygon reports are the ones people actually clear completely.
+
+## Fix cost
+
+30–60 gwei, still under a cent per revoke. Batched revocation shares the base call; see /scan-costs/ for units per fix.
+
+- [All chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/)
+- [Scan an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/networks/solana/ -->
+# Solana risk model
+
+Approvals are delegated token authorities on an SPL account. One malicious delegate can drain a mint without a transaction from you.
+
+> Native gas. SOL: 5k lamports per signature, effectively flat.
+
+## What the scan reads here
+
+Approvals here are delegated token authorities on an SPL account, not contract allowances. A single malicious delegate can drain a mint without a transaction from you.
+
+| Field | Value |
+|---|---|
+| Chain id | 101 |
+| Native token | SOL |
+| Permission model | token allowances / operator rights |
+| Venues in the registry | Jupiter, Raydium, Orca |
+
+## The delegate model
+
+There is no setApprovalForAll equivalent. Each token account carries its own delegate and delegated amount, and a revoke is per mint. The scan reads delegates directly and flags any that are not a known venue authority.
+
+## Fix cost
+
+5k lamports per signature, effectively flat. Batched revocation shares the base call; see /scan-costs/ for units per fix.
+
+- [All chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/)
+- [Scan an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/networks/starknet/ -->
+# Starknet risk model
+
+Cairo approvals work like ERC-20 allowances, but wallet support for revocation is uneven, so the report links the contract call rather than a button.
+
+> Native gas. STRK: Fractional STRK, very low.
+
+## What the scan reads here
+
+Cairo approvals work like ERC-20 allowances, but wallet support for revocation is uneven, so the report links the contract call rather than a dApp button.
+
+| Field | Value |
+|---|---|
+| Chain id | 23448594291968334 |
+| Native token | STRK |
+| Permission model | token allowances / operator rights |
+| Venues in the registry | Ekubo, JediSwap |
+
+## Manual revoke
+
+Few Starknet wallets expose a revoke UI. The fix links the approve(spender, 0) call on the token contract so it can be run from any wallet.
+
+## Fix cost
+
+Fractional STRK, very low. Batched revocation shares the base call; see /scan-costs/ for units per fix.
+
+- [All chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/)
+- [Scan an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/networks/tron/ -->
+# Tron risk model
+
+TRC-20 approvals behave exactly like ERC-20 ones and are the main drainer vector here; energy costs make batch revocation the affordable route.
+
+> Native gas. TRX: Energy + bandwidth, metered per contract call.
+
+## What the scan reads here
+
+TRC-20 approvals behave exactly like ERC-20 ones and are the main drainer vector here; energy costs make batch revocation the affordable route.
+
+| Field | Value |
+|---|---|
+| Chain id | 728126428 |
+| Native token | TRX |
+| Permission model | token allowances / operator rights |
+| Venues in the registry | SunSwap V2 |
+
+## Energy changes the maths
+
+A revocation burns energy, which is staked or burned in TRX. Batching shares the base call cost but not the energy per approval, so run fixes when energy is staked.
+
+## Fix cost
+
+Energy + bandwidth, metered per contract call. Batched revocation shares the base call; see /scan-costs/ for units per fix.
+
+- [All chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/)
+- [Scan an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/pricing/ -->
+# Free scan, paid monitoring, no custody
+
+One scan of one address is free and always will be. What costs money is being watched continuously, and holding a treasury to a standard a counterparty can audit.
+
+| Plan | Price | Addresses | Unlocks |
+|---|---|---|---|
+| Scan | $0 forever | 1 per scan | Full report, all chains, fix links |
+| Guard | $19 / month | 5 watched | Daily re-scan, alerts, batched fixes |
+| Team | $79 / month | Unlimited | API, audit export, multisig checks |
+
+## What is never charged
+
+- Reading a report you already generated.
+- The .md twin of any page.
+- Machine files and the API reference.
+- Revocations — gas is paid to the chain, not to Sentinel.
+
+## Billing facts
+
+Plans are monthly in USD and can be paid in ETH, BNB, POL, SOL, USDT or USDC. Fulfilment is manual: an address is added to the watch list by hand after the payment confirms, usually within a few hours.
+
+## When Guard pays for itself
+
+If the wallet holds more than a few hundred dollars in tokens with approvals out, one avoided drainer interaction covers a year of Guard. If it holds nothing, the free scan is enough.
+
+**Q: Do I need a wallet to pay?**
+
+A: Only for a paid plan. The free scan needs no wallet connection at all.
+
+**Q: Can I watch an address I do not own?**
+
+A: Yes — monitoring is by address, so a cold wallet, a multisig or a counterparty treasury can all be watched.
+
+**Q: What happens if I cancel?**
+
+A: Reports stay readable. Alerts stop when the plan ends; the last report remains exportable.
+
+[Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan) — Start with the free scan, then decide whether you need monitoring.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/privacy/ -->
+# Privacy policy
+
+The scan is computed from public chain state, so the privacy job is small: keep the address in the tab, keep a plan record, and sell nothing.
+
+## What is stored
+
+- The scanned address, in sessionStorage in this browser, cleared when the tab closes.
+- For a paid plan: plan, payment reference and watched addresses, held until the plan ends.
+- Server logs with IP and path for 14 days.
+
+## What is never stored
+
+Seed phrases, private keys, signatures, wallet balances in a database and any cross-site tracking profile. The site sets no advertising cookie.
+
+## Third parties
+
+Payments are processed by a payment provider that sees the amount and the plan. Chain reads go to public RPC providers that see the address and the call.
+
+## Your choices
+
+Ask for deletion of a plan record at hello@sentinel.dev. The chain record itself is public and cannot be deleted by anyone.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/rankings/ -->
+# Ranked, with the method shown
+
+Rankings are opinions with a table. The method is on each page, and a rank is only valid for the version of the registry cited.
+
+- [Safest chains to hold long term](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/safest-chains-to-hold-long-term/) — where a passive holding wallet carries the least standing risk
+- [Cheapest chains to revoke on](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/cheapest-chains-to-revoke/) — gas per revocation, ranked
+- [Worst approval hygiene](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/worst-approval-hygiene/) — where approvals pile up unrevoked
+- [Best plan for a treasury](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/best-plan-for-a-treasury/) — what a multisig actually needs
+- [Safest first wallet setup](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/safest-first-wallet-setup/) — the order to build a wallet stack
+- [Best chains for approval hygiene](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/best-chains-for-approval-hygiene/) — where keeping an empty approval list is easiest
+- [Fewest drainer contracts](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/chains-with-fewest-drainer-contracts/) — registry density of hostile spenders
+- [Worst phishing token chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/worst-chains-for-phishing-tokens/) — where spam tokens arrive fastest
+- [Best stablecoin holding chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/best-chains-for-stablecoin-holding/) — issuer freeze risk and approval surface
+- [Cheapest NFT revokes](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/cheapest-chains-for-nft-revokes/) — operator rights, cleared per collection
+- [Safest signer for a treasury](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/safest-wallet-archetype-for-a-treasury/) — what a signer set should sign from
+
+> A rank is not a promise. Chains change gas markets and dApp habits. Re-read a ranking against current gas before acting.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/rankings/best-chains-for-approval-hygiene/ -->
+# Best chains for approval hygiene
+
+Hygiene is a habit the chain can make cheap or expensive. These are the chains where an empty approval list costs least to maintain.
+
+| Rank | Chain | Why |
+|---|---|---|
+| 1 | Cosmos Hub | authz grants are explicit and few; nothing accumulates |
+| 2 | Bitcoin | no allowance surface at all |
+| 3 | Base | cents per revoke and a full registry behind it |
+| 4 | Polygon PoS | deep registry, revokes under a cent |
+| 5 | Arbitrum One | cheap relative to the L1 share |
+
+## Method
+
+Ranked by the median cost of clearing twelve approvals, registry depth and whether the chain's dominant dApps use finite or infinite allowances.
+
+## Why the cheapest chain is not always first
+
+Cosmos has almost nothing to revoke, so there is nothing to keep clean. A chain with no allowance surface ranks above a cheap one because the work is smaller, not cheaper.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/rankings/best-chains-for-stablecoin-holding/ -->
+# Best chains for stablecoin holding
+
+A stablecoin balance carries two risks the chain can change: an issuer's freeze power and the approvals a balance attracts.
+
+| Rank | Chain | Why |
+|---|---|---|
+| 1 | Ethereum | native USDC and USDT, issuer controls documented |
+| 2 | Arbitrum One | native issuance on several stablecoins, no bridge for those |
+| 3 | Base | native USDC; freeze power sits with the issuer |
+| 4 | Polygon PoS | native issuance, higher spam token density |
+| 5 | Solana | native issuance; token accounts complicate revocation |
+
+## Method
+
+Ranked by whether the stablecoin is native to the chain (no bridge) or bridged, the issuer's published freeze policy and the approval surface of the dominant stablecoin dApps.
+
+## The freeze caveat
+
+A stablecoin is not a bearer asset. The issuer can freeze a balance with or without a court order. The chain cannot change that; it only changes how fast you can move out.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/rankings/best-plan-for-a-treasury/ -->
+# Best plan for a treasury
+
+A treasury is several addresses, a signer set and a counterparty that wants evidence. The free scan is a start; it is not a treasury tool.
+
+| Rank | Plan | Why |
+|---|---|---|
+| 1 | Team — $79 | unlimited addresses, export, multisig signer checks, SLA |
+| 2 | Guard — $19 | five watched addresses with daily diffs, enough for a small multisig |
+| 3 | Scan — free | one address at a time for a pre-deposit check |
+
+## What Team adds that matters
+
+- A signer-by-signer approval view across a multisig's addresses.
+- A quarterly export a counterparty can read without a login.
+- An availability commitment for the API your own tooling calls.
+
+## Method
+
+Ranked by the work a treasury actually has to do quarterly: enumerate addresses, review signer exposure, export for a counterparty.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/rankings/chains-with-fewest-drainer-contracts/ -->
+# Fewest drainer contracts
+
+A drainer needs somewhere to be approved. Where the registry holds fewer hostile contracts relative to the ecosystem, a random connection is safer.
+
+| Rank | Chain | Density band |
+|---|---|---|
+| 1 | Bitcoin | none — no contract approvals |
+| 2 | Cosmos Hub | very low |
+| 3 | Starknet | low; small ecosystem |
+| 4 | Optimism | low |
+| 5 | Arbitrum One | moderate |
+
+## Method
+
+Drainer-labelled contracts in the registry divided by indexed dApp contracts, sampled quarterly. Density, not raw count: a large ecosystem holds more drainers and also more good contracts.
+
+## Where the density is highest
+
+BNB Smart Chain and Base. Base's growth is real activity; BSC's is real activity plus a long scam tail. Both need a scan before a signature more than Arbitrum does.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/rankings/cheapest-chains-for-nft-revokes/ -->
+# Cheapest NFT revokes
+
+An operator revoke is a contract call, often two per marketplace, because a reverting batch takes its neighbours with it. Cost decides how often collectors actually do it.
+
+| Rank | Chain | Cost band |
+|---|---|---|
+| 1 | Base | under $0.10 |
+| 2 | Polygon PoS | under $0.10 |
+| 3 | Optimism | under $0.30 incl. L1 |
+| 4 | Arbitrum One | under $0.40 incl. L1 |
+| 5 | Ethereum | $2 to $8 at median gas |
+
+## Method
+
+Median gas for setApprovalForAll(false) at sampled prices, plus the L1 data share on the rollups. A collection that rejects the zero call costs two transactions, counted separately.
+
+## Why Ethereum is last
+
+Not because the risk is different, but because a collector with forty operator approvals will postpone a $200 session. Cheap gas is the difference between a monthly habit and a yearly one.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/rankings/cheapest-chains-to-revoke/ -->
+# Cheapest chains to revoke on
+
+Revocation cost is gas, and gas is not the same everywhere. This list is the cost of the same twelve-revocation batch.
+
+| Rank | Chain | Cost band |
+|---|---|---|
+| 1 | Polygon PoS | under $0.05 |
+| 2 | Base | under $0.10 |
+| 3 | Arbitrum One | under $0.20 incl. L1 |
+| 4 | Optimism | under $0.25 incl. L1 |
+| 5 | BNB Smart Chain | under $0.30 |
+| 6 | Avalanche C-Chain | under $0.50 |
+| 7 | Ethereum | $8–$40 depending on the hour |
+
+## Method
+
+Twelve approvals, batched where multicall exists, priced at the trailing week's median gas and the native token's week-close value.
+
+## What it means
+
+On every chain but Ethereum a full cleanup is trivial. On Ethereum the timing matters, which is the reason the batch exists.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/rankings/safest-chains-to-hold-long-term/ -->
+# Safest chains to hold long term
+
+A holding wallet should have near-zero approvals. The chains where that is easiest to maintain rank first.
+
+| Rank | Chain | Why |
+|---|---|---|
+| 1 | Bitcoin | no approval surface at all; risk is key and reuse only |
+| 2 | Cosmos Hub | no allowances; grants are explicit and few |
+| 3 | Arbitrum One | full registry, cheap revoke against the L1 fee |
+| 4 | Optimism | small ecosystem, few spenders to accrue |
+| 5 | Polygon PoS | deep registry, revokes cost cents |
+| 6 | Base | deep registry, but the fastest approval growth |
+
+## Method
+
+Ranked by: approval surface size, registry coverage, cost to revoke a full list, and the observed rate at which new approvals accrue per wallet.
+
+## The honest caveat
+
+Bitcoin ranks first because there is nothing to approve. That is not the same as safe: a leaked key is total loss with no revocation to fall back on.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/rankings/safest-first-wallet-setup/ -->
+# Safest first wallet setup
+
+Most people build the wallet they need for a purchase and add safety later. The order below builds safety first and adds convenience inside it.
+
+- Purchase a hardware signer direct from the vendor.
+- Generate a cold address on the device; receive a test amount.
+- Create a hot address funded from the cold one, for a week of spend.
+- Approve only the venues the hot address uses, finitely where offered.
+- Add a public identity address last, when you need to be named.
+- Scan the hot address monthly; scan the cold one quarterly.
+
+## Why identity last
+
+An identity address is the one that gets published. Build it after the cold and hot separation exists, so a leak on it never reaches a holding.
+
+## The one mistake to avoid
+
+Funding cold from hot after hot has approvals. That one transfer ties both compartments together for anyone reading the graph.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/rankings/safest-wallet-archetype-for-a-treasury/ -->
+# Safest signer for a treasury
+
+A multisig is only as good as its weakest signer. The setup a signer uses decides what a phishing page can reach.
+
+| Rank | Signer setup | Why |
+|---|---|---|
+| 1 | Dedicated hardware signer, dedicated address | key offline, no other approvals on the address |
+| 2 | Dedicated phone, dedicated address | isolated but online |
+| 3 | Hardware signer shared with personal use | one address carries both jobs |
+| 4 | Browser extension on a work laptop | shared machine, shared sessions |
+| 5 | Hot wallet on a daily-use machine | most exposure, easiest to phish |
+
+## Method
+
+Ranked by the standing approvals a signer address carries and whether the signer's key is ever online. A shared address loses rank even with a hardware signer because the approvals are the same address's.
+
+## The rule that follows
+
+Every treasury signer scans their own address quarterly. A signer with an unlimited allowance to a router is the treasury's exposure, whatever the multisig threshold says.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/rankings/worst-approval-hygiene/ -->
+# Worst approval hygiene
+
+This list is about habit, not gas. It ranks the ratio of approvals granted to approvals revoked in the registry's sample wallets.
+
+| Rank | Chain | Ratio band |
+|---|---|---|
+| 1 | BNB Smart Chain | over 12:1 |
+| 2 | Base | 8:1 to 12:1 |
+| 3 | Ethereum | 6:1 to 10:1 |
+| 4 | Polygon PoS | 4:1 to 6:1 |
+| 5 | Avalanche C-Chain | 3:1 to 5:1 |
+| 6 | Arbitrum One | 2:1 to 4:1 |
+
+## Method
+
+Counts of distinct approvals and revocations per sampled wallet over twelve months. A ratio is not a rate; it says nothing about how many wallets are involved.
+
+## Why BSC leads
+
+Cheap gas should make revocation easy, and it does — but the scam density means more approvals arrive than users clear. Cheap gas and heavy phishing are not the same variable.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/rankings/worst-chains-for-phishing-tokens/ -->
+# Worst chains for phishing tokens
+
+A phishing token costs nothing to send and arrives by the thousand. The chains where they arrive fastest are the ones where 'free token' should be treated as bait.
+
+| Rank | Chain | Band |
+|---|---|---|
+| 1 | BNB Smart Chain | several hundred |
+| 2 | Polygon PoS | high |
+| 3 | Base | high and rising |
+| 4 | Ethereum | moderate |
+| 5 | Solana | moderate, mostly via token accounts |
+
+## Method
+
+Counts of token contracts airdropped to addresses with no prior relationship, sampled monthly. Chain-specific noise (Solana token accounts) is normalised before comparing.
+
+## What to do about it
+
+Nothing, until you want to sell one. The claim page is the risk, not the token. Read the spender and check whether the token contract holds a hook before signing anything.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/read-only-vs-revoke/ -->
+# Read-only scan, or revoke in a wallet
+
+Two legitimate approaches with different reach. A wallet's own revoke flow is convenient; a read-only scan reaches addresses no wallet is connected to.
+
+| Job | Wallet revoke | Read-only scan |
+|---|---|---|
+| Wallet you own and can connect | wins — one screen | works, with an extra step |
+| Cold wallet or multisig | fails — cannot connect easily | wins |
+| Address you do not own | fails | wins |
+| Counterparty pre-deposit check | fails | wins |
+| Biggest fix list | either — batching by hand | wins — the list is the product |
+
+## Why not both
+
+Use a wallet's revoke for the wallet you keep hot, and this site for everything else. The findings are the same data; only the signing route differs.
+
+## The one thing a read-only scan cannot do
+
+Sign. So the fix flow ends at your wallet, which is the point: nothing here can move an asset without a transaction you approved.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/refund/ -->
+# Refund policy
+
+Paid plans are monthly. Cancel whenever; the plan runs to the end of the paid month.
+
+## Refunds
+
+- Full refund within 7 days if monitoring was never activated.
+- Pro-rata refund when fulfilment failed for more than three business days.
+- No refund for a completed month, for gas paid to a chain, or for a report you simply stopped using.
+
+## How to request
+
+Email hello@sentinel.dev with the plan and the payment reference. Requests are answered within two business days.
+
+## Payment assets
+
+Refunds return in the asset paid, to the sending address, net of the network fee.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/registry-changelog/ -->
+# Registry changelog
+
+Every version of the registry, what changed and the reason. A report dated before a change is still true for its own version, which is why the date is in the header.
+
+## 2026-12-04 — current
+
+- Added 54 drainer labels across Base and BNB Smart Chain.
+- Retired 12 labels: contracts redeployed or provably fixed.
+- Corrected a spender label on Optimism that named the wrong router.
+- No weight changes this version.
+
+## 2026-11-27
+
+- Added 41 labels, mostly Solana delegate drainers.
+- Extended the breach-set index to a fourth corpus.
+- Wording change only: 'stale' now means over twelve months, stated on the finding page.
+
+## 2026-11-20
+
+- Added 38 labels across Ethereum and Arbitrum.
+- Introduced the split between operator rights and token allowances in the fix text.
+- Quarterly review: no severity changes.
+
+## 2026-11-13
+
+- First public version. 611 labels seeded from three years of incident reports.
+- Weights set at the values published on /checks/.
+
+> Version, not vibes. A scan header carries the version it ran against. Two reports with different versions are not directly comparable on count alone.
+
+- [Fact sheet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/fact-sheet/)
+- [Coverage status](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/status/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/risk/ -->
+# Risk disclosure
+
+A clean report is not a promise. This page is the full list of what can still go wrong after one.
+
+## Missed exposure
+
+- A spender not yet in the registry (an 'unknown' finding is a flag, not a verdict).
+- A partial-coverage chain where the registry is thinner.
+- An off-chain permission, such as an exchange API key.
+- A permit signed after the scan.
+
+## Failure after a fix
+
+A revocation closes a future call. It does not undo a past one, cancel a pending transaction or cure a leaked key.
+
+## User error
+
+Signing a drainer because a clone site looked right, pasting a look-alike address, or revoking the wrong spender. The report shows spender labels so the last one is checkable.
+
+## What is never insured
+
+There is no compensation fund. Losses are borne by the wallet owner, as they are in any self-custody setup.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/scan-costs/ -->
+# What a fix costs
+
+Every fix is a transaction you pay for. There is no Sentinel fee. The ranges below are the real cost of doing the work, so a fix list can be planned rather than feared.
+
+| Fix | Units | Note |
+|---|---|---|
+| Revoke one ERC-20 allowance | 46k–58k | varies with the token's storage layout |
+| Revoke one NFT operator | 30k–44k | setApprovalForAll(false) |
+| Solana delegate revoke | 5k lamports | flat fee; account write lock is the real cost |
+| Rotate to a fresh address | 21k–180k | per asset moved |
+| Batch 12 revocations | ~655k | instead of ~880k separately |
+
+## When batching pays
+
+On Ethereum, always. On rollups, because the L1 fee prices calldata rather than compute. On cheap chains it is a convenience rather than a saving.
+
+## Never batch these
+
+- A drainer revocation — it must land even if the batch reverts.
+- A token that rejects approve(0) — test it alone.
+- An operator revoke for a collection you still trade on — the marketplace needs that right.
+
+> Gas is not a fee to us. A $0 plan with a $30 cleanup is still $30 of chain cost. Budget it before you start.
+
+- [Batched revocation](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/revoke-batching/)
+- [Cheapest chains to revoke on](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/cheapest-chains-to-revoke/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/scanner/ -->
+# What happens when you scan an address
+
+A scan is a read-only walk over public state for one address. It never asks for a signature, never connects a wallet and never touches a key. The output is a score, a finding list and a fix for each finding.
+
+You scan from the console on the home page: pick a chain, paste an address, and the scan runs against a public index of approvals and the drainer registry. Nothing about your session is stored server-side.
+
+## The six phases
+
+1. **Address validation** — Checksum, prefix and chain-family check. A Solana public key on the Ethereum tab is rejected before any call is made.
+2. **Approval discovery** — Reads ERC-20 allowances, NFT operator approvals, SPL delegates or Cosmos authz grants, depending on the chain family.
+3. **Registry match** — Every spender contract is compared against the public drainer registry and the verified-contract list. Unknown spenders are flagged, not assumed safe.
+4. **Signature and key heuristics** — Nonce reuse, low-entropy signatures, hot-wallet-only history, and whether the address ever appeared in a public breach set.
+5. **Linkage pass** — Public datasets and on-chain graph edges that tie the address to a handle, an email or nine-plus dApps.
+6. **Scoring and fix list** — Findings are weighted by what they can actually move, subtracted from 100, and turned into one fix per finding.
+
+## What the scan cannot see
+
+- Unbroadcast transactions and anything in a wallet's local queue.
+- Off-chain permissions such as exchange API keys or a hosted-custody login.
+- Whether a seed phrase is on paper — only whether it sits in a synced folder.
+- Approvals on chains without a public index yet; the report says so at the top.
+
+> Read-only is the point. A scanner that asks you to connect first cannot help the wallet you are afraid to connect. Sentinel scans by address alone.
+
+## After the report
+
+Every finding carries a fix. Most are revocations you broadcast from your own wallet, batched up to twelve per transaction where the chain supports multicall. Rotation to a fresh address is offered where the exposure is structural rather than a single approval.
+
+- [All 11 finding types](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/) — what each one means and how it is weighted
+- [Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan)
+- [Coverage per chain](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/status/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/security/ -->
+# The security model, in plain terms
+
+Sentinel answers a question about a wallet without needing to be trusted with the wallet. The strongest claim here is the smallest: the scan is a read.
+
+## No keys, ever
+
+A scan needs an address. That is all. No seed phrase field, no keystore upload, no signature challenge. If a page claiming to be Sentinel asks for a seed phrase, it is not this model.
+
+## What the wallet connection is for
+
+Connecting a wallet is optional and only unlocks fixes: the page can then build the revocation for you to sign in your own wallet. Disconnecting does not change the report.
+
+## Threat model
+
+| Threat | Mitigation |
+|---|---|
+| Malicious scanned address | Only public reads; addresses render as text, never executed |
+| Phishing clone of the site | Fix links point at the token contract, not an unverified domain |
+| Registry poisoning | Spender labels are pinned to checksummed addresses and reviewed |
+| Session theft | The address sits in sessionStorage and expires with the tab |
+
+## Data handling
+
+Scans are computed from public chain state. The only thing stored is the address you typed, in this browser session, so a reload keeps the report. Nothing is sold and no analytics profile is built from it.
+
+## Reporting a problem
+
+security.txt carries the contact and the disclosure window. A false negative on a drainer contract is treated as a security bug, not a content bug.
+
+- [security.txt](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/.well-known/security.txt)
+- [Risk disclosure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/risk/)
+- [Privacy policy](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/privacy/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/sitemap/ -->
+# Site map
+
+Every section, grouped by what it is for. The XML sitemaps carry the same set for crawlers.
+
+## Scan
+
+- [Home / scan console](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/)
+- [What a scan checks](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/scanner/)
+- [All 11 findings](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)
+- [Features](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/features/)
+- [How it works](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/how-it-works/)
+- [How it is built](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/how-it-works/)
+
+## Threat families
+
+- [Threat hub](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/strategies/)
+- [Approval exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/)
+- [Drainer exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/drainers/)
+- [Key hygiene](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/key-hygiene/)
+- [Address exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/exposure/)
+- [Comparison](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/compare/)
+
+## Chains
+
+- [All chains](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/)
+- [Ethereum](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/ethereum/)
+- [Solana](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/solana/)
+- [Bitcoin](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/networks/bitcoin/)
+- [Coverage status](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/status/)
+- [Gas per fix](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/scan-costs/)
+
+## Use cases
+
+- [All use cases](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/)
+- [DAO treasury](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/dao-treasury/)
+- [Exchange desk](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/exchange-desk/)
+- [NFT collection](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/nft-collection/)
+
+## Learn
+
+- [Guides](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/)
+- [Glossary](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/glossary/)
+- [Rankings](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/)
+- [Docs](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/docs/)
+- [API](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/docs/api/)
+- [Agent access](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/agents/)
+- [Alternatives](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/alternatives/)
+
+## Resources
+
+- [Fact sheet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/fact-sheet/)
+- [Network pulse](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/network-pulse/)
+- [Registry changelog](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/registry-changelog/)
+- [Coverage status](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/status/)
+
+## Company and legal
+
+- [About](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/about/)
+- [Pricing](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/pricing/)
+- [FAQ](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/faq/)
+- [Contact](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/contact/)
+- [Editorial policy](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/editorial/)
+- [Legal centre](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/legal/)
+- [Terms](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/terms/)
+- [Privacy](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/privacy/)
+
+## Machine
+
+- [llms.txt](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/llms.txt)
+- [llms-full.txt](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/llms-full.txt)
+- [agent.json](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/agent.json)
+- [openapi.json](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/openapi.json)
+- [sitemap.xml](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/sitemap.xml)
+- [sitemap_index.xml](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/sitemap_index.xml)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/sla/ -->
+# Service level agreement
+
+Team carries a written availability commitment for the API and the daily re-scan job. The free scan is best-effort.
+
+## Target
+
+99.5% monthly availability of /api/, measured per minute from two independent probes. An outage is three consecutive failed probes.
+
+## Credits
+
+| Monthly availability | Credit |
+|---|---|
+| below 99.5% | 10% of the month |
+| below 99.0% | 25% of the month |
+| below 95.0% | 50% of the month |
+
+## Exclusions
+
+Chain RPC outages, a lagging index marked provisional, and maintenance announced 24 hours ahead are excluded.
+
+## Claiming
+
+A claim goes to the contact address within 30 days of the month, with the probe times.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/status/ -->
+# Coverage, per chain, honestly
+
+A scanner is only as good as its index. This page states what is indexed, what is partial and when each source last refreshed, so a score can be read with the right caveat.
+
+| Chain | Approvals | Registry | Refreshed |
+|---|---|---|---|
+| Ethereum | full | full | daily |
+| BNB Smart Chain | full | full | daily |
+| Polygon PoS | full | full | daily |
+| Arbitrum One | full | full | daily |
+| Base | full | full | daily |
+| OP Mainnet | full | partial | weekly |
+| Avalanche C-Chain | full | partial | weekly |
+| Solana | full | partial | weekly |
+| Tron | full | partial | weekly |
+| Starknet | partial | partial | weekly |
+| Cosmos Hub | authz only | partial | weekly |
+| Bitcoin | n/a | n/a | daily |
+
+## What partial means
+
+Approvals are complete because they are read from chain state. The registry is partial on chains with fewer verified spender contracts, so an unknown spender there is more likely to be legitimate and less likely to be flagged. A partial chain never produces a critical drainer finding on its own.
+
+## Bitcoin and Cosmos
+
+Bitcoin has no approvals, so the report is key hygiene and address reuse only. Cosmos has no token allowances; the equivalent is an authz grant, and the scan reads those grants directly.
+
+> Incidents. If a chain index lags more than 48 hours, the report says so at the top and the score is marked provisional.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/strategies/ -->
+# Four ways a wallet gets emptied or exposed
+
+Every finding belongs to one of four families. Three cost money when abused; the fourth costs anonymity and cannot be revoked. Each family has a hub and three detail pages.
+
+- [🔑 Approval Exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/) — An approval is a spending right you gave away and forgot. This family is about finding every one, ranking it by what it can move, and closing the ones nobody needs.
+- [🎣 Drainer & Phishing Exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/drainers/) — A drainer is the contract that does the taking; a phishing airdrop is the bait that gets you to sign. This family is about recognising both and cleaning up after either.
+- [🧬 Key & Signature Hygiene](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/key-hygiene/) — Most wallets are lost to approvals, not bad keys. But the keys that are weak fail completely, and nothing about the interface tells you which kind you hold.
+- [🕵️ Address & Privacy Exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/exposure/) — Approvals cost money when abused. Linkage costs anonymity the moment it is published, and it cannot be revoked — only abandoned by rotating.
+
+## Why the families are separate
+
+They have different fixes and different urgency. A drainer needs a revocation in minutes; linkage needs a rotation whenever convenient. Mixing them into one pile makes the urgent work look like the whole job.
+
+## Weights by family
+
+| Family | Critical | High | Medium | Low |
+|---|---|---|---|---|
+| Approval exposure | 2 | 1 | 1 | 0 |
+| Drainer and phishing | 2 | 0 | 1 | 0 |
+| Key hygiene | 1 | 1 | 2 | 0 |
+| Address and privacy | 0 | 1 | 0 | 1 |
+
+> A fund wallet with no findings is still exposed. Zero findings means no known risk fired, not that the wallet is safe forever. Re-scan after every new dApp.
+
+[Scan a wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/#scan) — Scan an address to see which families fire.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/terms/ -->
+# Terms of service
+
+These terms are between you and Sentinel Labs, for use of https://sentinel-wallet-risk.example.com. By using the site you accept them.
+
+## The service
+
+Sentinel returns a risk report for a public address: findings, a score and suggested fixes you broadcast from your own wallet. It is not a wallet, a broker, a custodian or an investment adviser.
+
+## Plans
+
+- The free scan has no limit beyond the rate limit of 60 requests a minute per IP.
+- Paid plans are monthly and renew until cancelled.
+- Fulfilment of a paid plan is manual: an address is added to monitoring within one business day of confirmation.
+
+## No guarantee of completeness
+
+A report is only as complete as the indexed sources. A finding that did not fire means none of the indexed sources saw it, not that the wallet is safe.
+
+## Liability
+
+To the extent the law allows, Sentinel Labs is not liable for loss caused by a drainer, a contract exploit or a transaction you signed. Liability is capped at the fees paid in the previous twelve months.
+
+## Changes
+
+A material change is dated on this page and in the changelog. Continued use after the date is acceptance.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/use-cases/ -->
+# Eight wallets, eight orders of work
+
+The scanner is one tool with very different jobs depending on who holds the address. The weight and the fix order change with the job.
+
+- [Your own wallet, years later](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/solo-holder/) — The long-standing personal wallet: approvals to dApps that closed, an old delegate, a name attached. What to fix first and what to leave.
+- [A treasury under new signers](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/dao-treasury/) — A multisig treasury needs a register, not a vibe. Who scans it, what the export proves and how to hand it to a new signer set.
+- [A desk that cannot connect](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/exchange-desk/) — A withdrawal queue cannot ask customers to connect. Address-only reports before funds clear, with the desk's own threshold on the score.
+- [A collector's operator rights](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/nft-collection/) — Operator approvals cover a whole collection, including tokens not yet bought. How to find them, revoke per marketplace and keep minting safely.
+- [The bot's hot wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/trading-bot-wallet/) — A bot wallet needs allowances and nothing else. What to grant finitely, what to keep hot, and how to scan it without stopping the strategy.
+- [The farming wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/airdrop-farmer/) — Farming wallets carry phishing tokens, unknown spenders and heavy reuse. Which findings matter before a snapshot and which are noise.
+- [Cold, but not clean](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/hardware-wallet-user/) — A cold address still carries approvals granted before it went cold. What a signer device does not fix, and what the scan flags on a cold wallet.
+- [A phone-only wallet](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/mobile-first-user/) — Mobile wallets accumulate the same approvals with fewer places to read them. What to check on a phone-only setup and what the fix looks like.
+
+## Why the job changes the order
+
+A treasury with four signers needs the signers scanned before the treasury; a bot wallet needs a weekly diff rather than a one-off report. The findings are the same catalogue; the sequence is not.
+
+## What every case shares
+
+- Read-only. No connection is needed to see a report.
+- A finding that does not fire is not proof of absence.
+- Every finding names a fix, and every fix is signed by the visitor.
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/use-cases/airdrop-farmer/ -->
+# The farming wallet
+
+A farming wallet is deliberately messy. The scan separates harmless noise from the approvals that would survive a snapshot.
+
+## What the exposure looks like
+
+- Phishing tokens airdropped to the wallet, each with a claim page.
+- Unknown spenders from one-off testnets and forks.
+- Heavy reuse across every dApp in the batch.
+- A wallet linked to a public handle because the batch was posted.
+
+## What matters before a snapshot
+
+Approvals to live contracts and any drainer interaction. Phishing tokens are noise for a snapshot unless their contract holds a hook, so check the token contract before interacting, not after.
+
+## What to ignore
+
+Reuse and linkage findings rarely affect eligibility. Farming wallets are supposed to be reused; fixing that means starting the history again.
+
+> Never claim from a farm wallet. Claim pages are the delivery mechanism for most drainers. Read the spender before signing, every time, even on a wallet you consider disposable.
+
+- [Drainer exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/drainers/)
+- [Phishing airdrop finding](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/#phishing-airdrops-received)
+
+## Questions
+
+A use case is not a plan. Start with the scan, read the criticals, and use the guide that matches the finding.
+
+- [All use cases](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/)
+- [All 11 findings](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/use-cases/dao-treasury/ -->
+# A treasury under new signers
+
+A treasury scan is a handover document. The report describes what the signer set is inheriting, so nobody signs blind.
+
+## What the exposure looks like
+
+- Operator rights granted to marketplaces that no longer trade the collection.
+- Unlimited allowances to routers nobody remembers approving.
+- Signer addresses that are also personal wallets with their own approvals.
+- An export request from a counterparty that arrives once a year.
+
+## Before a signer change
+
+The incoming signers need a dated report, the registry version and the open findings. A report without a date is worthless as a handover document.
+
+## Fix order for a treasury
+
+1. **Revoke operator rights** — Per collection, before anything else. These move assets, not balances.
+2. **Clear router allowances** — Unlimited allowances to routers go next, batched.
+3. **Scan each signer's personal wallet** — A compromised signer is a compromised treasury, whatever the multisig threshold.
+4. **Export and date it** — The export goes into the handover pack, distributed to the new set.
+
+> The threshold is not the risk. A 4-of-7 multisig still loses if four signer wallets share one leak. Scan the signers, not just the treasury.
+
+- [Best plan for a treasury](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/best-plan-for-a-treasury/)
+- [Treasury scan guide](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/scan-a-wallet-safely/)
+
+## Questions
+
+A use case is not a plan. Start with the scan, read the criticals, and use the guide that matches the finding.
+
+- [All use cases](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/)
+- [All 11 findings](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/use-cases/exchange-desk/ -->
+# A desk that cannot connect
+
+A desk scans the destination, not the customer's session. One report per withdrawal, kept with the ticket.
+
+## What the desk needs
+
+- A report per destination before the withdrawal clears.
+- A score threshold the desk sets itself, not ours.
+- The registry version in the header, so a stale report can be rejected.
+- No session, no customer action, no extension install.
+
+## Where the API fits
+
+A desk calls GET /api/scan/{chain}/{address} from its own queue. The JSON carries the score, the findings and the registry version in one shape, and a 1xx response means try again rather than approve.
+
+## What the desk should ignore
+
+Key hygiene findings describe habits, not the destination. A desk holding customer funds for a day cares about approvals, drainer interaction and phishing tokens on the destination.
+
+> A report, not a verdict. Fifty addresses a shift means the desk needs a threshold, not a human reading every finding. Set it once, document it.
+
+- [API reference](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/docs/api/)
+- [Pre-deposit checks](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/docs/quickstart/)
+
+## Questions
+
+A use case is not a plan. Start with the scan, read the criticals, and use the guide that matches the finding.
+
+- [All use cases](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/)
+- [All 11 findings](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/use-cases/hardware-wallet-user/ -->
+# Cold, but not clean
+
+A hardware signer protects the key, not the approvals already granted with it. A cold address with an old unlimited allowance is still exposed.
+
+## What a signer device does not fix
+
+- Approvals granted before the address went cold.
+- Operator rights from the warm-up period.
+- The address being used as an identity address after it went cold.
+- A seed card stored in the same drawer as the device.
+
+## Scan the cold address anyway
+
+Cold means the key is offline, not that the address has no permissions. An old unlimited allowance to a router is still spendable by that router, and the signer device will never ask you about it.
+
+## If the finding is about the key
+
+A breach-set match or a low-entropy nonce pattern on a cold address is the worst combination: the key is exposed and the habit is fixed. Move holdings to a new key rather than revoking around it.
+
+> The device is not the address. Scanning the address is how you find out what the device has already agreed to.
+
+- [Key and signature hygiene](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/key-hygiene/)
+- [No hardware signer finding](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/#no-hardware-signer-detected)
+
+## Questions
+
+A use case is not a plan. Start with the scan, read the criticals, and use the guide that matches the finding.
+
+- [All use cases](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/)
+- [All 11 findings](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/use-cases/mobile-first-user/ -->
+# A phone-only wallet
+
+The wallet you use on a phone has the same permission surface as a desktop one, with less screen to inspect it. The scan is the inspection.
+
+## What the exposure looks like
+
+- Approvals granted through in-app browsers you cannot inspect.
+- A wallet address shared as a payment handle on social apps.
+- A seed phrase screenshot in the camera roll.
+- Phishing tokens that arrive as a notification, not a transaction.
+
+## Read the report on a bigger screen
+
+Findings are readable on a phone, but revocation is easier on a desktop browser attached to the same wallet. A phone is fine to scan; a desktop is better for a batch of fixes.
+
+## Three habits that matter most
+
+- Scan before connecting, not after a loss.
+- Revoke in-app browser approvals monthly.
+- Move the seed from the camera roll to paper or steel.
+
+> The camera roll is a cloud folder. A seed screenshot is synced to every device signed into the same account. Treat it as a backup, never as the only copy.
+
+- [Seed material finding](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/#seed-material-in-a-synced-folder/)
+- [Safest first setup](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/rankings/safest-first-wallet-setup/)
+
+## Questions
+
+A use case is not a plan. Start with the scan, read the criticals, and use the guide that matches the finding.
+
+- [All use cases](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/)
+- [All 11 findings](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/use-cases/nft-collection/ -->
+# A collector's operator rights
+
+An operator approval is blanket rights to a collection. A collector accumulates them quickly and rarely sees them.
+
+## What the exposure looks like
+
+- setApprovalForAll(true) to a marketplace you stopped using.
+- An operator right from a minting tool, still live.
+- Phishing NFTs airdropped with a claim page that asks for a signature.
+- A marketplace wallet that is also your holding address.
+
+## Revoke per collection
+
+Operator rights are revoked per contract, not in bulk. A batch that reverts because one marketplace is odd takes the other revokes with it, so operators go one at a time.
+
+## Keep minting without re-granting everything
+
+Grant operators per marketplace when you mint, and revoke them when the drop ends. A finite allowance is not possible for operator rights; the only control is how many contracts hold one.
+
+> Operator rights do not expire. An approval from 2022 still lets the marketplace move every token in the collection, including ones minted yesterday.
+
+- [Approval exposure](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/)
+- [Unlimited NFT operator finding](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/#unlimited-nft-operator-approval)
+
+## Questions
+
+A use case is not a plan. Start with the scan, read the criticals, and use the guide that matches the finding.
+
+- [All use cases](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/)
+- [All 11 findings](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/use-cases/solo-holder/ -->
+# Your own wallet, years later
+
+Most wallets are not built; they accumulate. A scan turns a decade of taps into a list you can work through in one evening.
+
+## What the exposure looks like
+
+- Approvals to dApps that shut down years ago, still live.
+- A delegate or operator right from an NFT tool you used once.
+- Your name on a reverse record, so every payment is attributable.
+- A seed phrase that has moved house through three phones and a cloud backup.
+
+## What to fix first
+
+Criticals, then stale approvals as one batch. Rotation comes last because it costs the most attention: it means moving balances, not closing doors.
+
+## What can wait
+
+Low reuse and linkage findings can wait a month. They shape future habits rather than today's risk. Fix them when you next rotate an address, not before.
+
+> One evening, not one week. A wallet with fifty stale approvals clears in one batched session on a cheap chain. Spread the work only if gas is expensive.
+
+- [Revoke without collateral damage](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/revoke-approvals/)
+- [Rotate an address](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/guides/rotate-an-address/)
+
+## Questions
+
+A use case is not a plan. Start with the scan, read the criticals, and use the guide that matches the finding.
+
+- [All use cases](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/)
+- [All 11 findings](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)
+
+
+---
+
+<!-- https://sentinel-wallet-risk.example.com/use-cases/trading-bot-wallet/ -->
+# The bot's hot wallet
+
+A bot wallet is a spend account with permissions. The scan asks one question: how much can the bot's key and contracts reach if one of them turns.
+
+## What the exposure looks like
+
+- Unlimited allowances to a router the strategy calls.
+- A spender label you have never verified, added by a fork of a fork.
+- The bot's key stored in an env file on the same host as the bot.
+- A wallet funded from your main holding, so a drain reaches the graph.
+
+## Grant finitely where the venue allows it
+
+A finite allowance sized to a trading week costs one approval per top-up and bounds the loss to that allowance. Infinite approvals are convenient exactly until a router is exploited.
+
+## Scan on a schedule
+
+A bot wallet changes every day. Scan it weekly and after any new venue. The Guard plan's daily diff exists for this case: a new spender appears in the diff before it appears in a loss.
+
+> Keep the bot wallet poor. A bot wallet should hold a week's float, not a treasury. Fund it from a cold address on a schedule rather than letting profit accumulate.
+
+- [Infinite vs finite allowances](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/approvals/finite-vs-infinite/)
+- [Monitoring](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/features/)
+
+## Questions
+
+A use case is not a plan. Start with the scan, read the criticals, and use the guide that matches the finding.
+
+- [All use cases](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/use-cases/)
+- [All 11 findings](https://sentinel-wallet-risk.example.comhttps://sentinel-wallet-risk.example.com/checks/)

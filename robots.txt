@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+# Machine surfaces
+#   https://sentinel-wallet-risk.example.com/llms.txt        short index for answer engines
+#   https://sentinel-wallet-risk.example.com/llms-full.txt   every page as plain text
+#   https://sentinel-wallet-risk.example.com/ai.txt          crawler permissions for AI user-agents
+#   https://sentinel-wallet-risk.example.com/agent.json      capability, pricing and machine-file index
+#   https://sentinel-wallet-risk.example.com/security.txt    security contact (RFC 9116)
+
+Sitemap: https://sentinel-wallet-risk.example.com/sitemap.xml
+Sitemap: https://sentinel-wallet-risk.example.com/sitemap_index.xml

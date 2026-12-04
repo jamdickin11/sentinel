@@ -1,0 +1,143 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Sentinel read-only risk API",
+  "version": "1.0.0",
+  "description": "Read-only report API. No key, no wallet and no signature needed for a scan. Watch endpoints need a signed session.",
+  "contact": {
+   "email": "hello@sentinel.dev"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://sentinel-wallet-risk.example.com/api",
+   "description": "production"
+  }
+ ],
+ "tags": [
+  {
+   "name": "scan"
+  },
+  {
+   "name": "registry"
+  },
+  {
+   "name": "watch"
+  }
+ ],
+ "paths": {
+  "/scan/{chain}/{address}": {
+   "get": {
+    "tags": [
+     "scan"
+    ],
+    "summary": "Full risk report for one address",
+    "description": "Returns findings, a score, the registry version and a fix list. Read-only.",
+    "parameters": [
+     {
+      "name": "chain",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "ethereum",
+        "solana",
+        "bitcoin",
+        "bsc",
+        "polygon",
+        "arbitrum",
+        "optimism",
+        "base",
+        "avalanche",
+        "tron",
+        "cosmos",
+        "starknet"
+       ]
+      }
+     },
+     {
+      "name": "address",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Score, findings, spender labels, fix list, registry version"
+     },
+     "429": {
+      "description": "Over 60 requests a minute from one IP"
+     }
+    }
+   }
+  },
+  "/registry/{chain}": {
+   "get": {
+    "tags": [
+     "registry"
+    ],
+    "summary": "Spender registry for a chain",
+    "parameters": [
+     {
+      "name": "chain",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Tiered spender list with confirmation dates"
+     }
+    }
+   }
+  },
+  "/watch": {
+   "get": {
+    "tags": [
+     "watch"
+    ],
+    "summary": "Watched addresses on the signed session"
+   },
+   "post": {
+    "tags": [
+     "watch"
+    ],
+    "summary": "Add an address to a Guard or Team watch list",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "address",
+         "chain"
+        ],
+        "properties": {
+         "address": {
+          "type": "string"
+         },
+         "chain": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Watch id and first report"
+     }
+    }
+   }
+  }
+ }
+}

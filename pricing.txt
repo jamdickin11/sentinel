@@ -1,0 +1,16 @@
+# Sentinel pricing — 2026-12-04 (USD)
+# Plans
+Scan	$0	forever	One address, all 12 chains|Full risk score and findings|One-click revoke links|Plain-text .md report|Registry updated weekly
+Guard	$19	per month	Five watched addresses|Daily re-scan and diff|Alert on new approval or drainer interaction|Wallet-connect fixes, batched|Email support in 24h
+Team	$79	per month	Unlimited watched addresses|API and webhook export|Multisig and treasury signer checks|Quarterly PDF audit for counter-parties|Priority support and SLA
+
+# Typical gas per fix (units, not USD)
+Revoke one ERC-20 allowance	46k–58k	Ethereum mainnet. Batch up to 12 revocations in one Multicall to share the 21k base cost.
+Revoke one NFT operator	30k–44k	setApprovalForAll(false). Cheaper than moving the asset, and enough to stop a marketplace operator.
+Solana token delegate revoke	5k lamports	Fee is flat; the cost is the account write lock, not the amount at risk.
+Rotate to a fresh address	21k–180k	Depends on how many assets move. Rotating is the only fix that also breaks address linkage.
+
+# Notes
+- Prices are monthly in USD. The scan is free forever.
+- Revocations cost gas paid to the chain, never to Sentinel.
+- Fulfilment of a paid plan is manual, within one business day of confirmation.

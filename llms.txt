@@ -1,0 +1,102 @@
+# Sentinel
+
+> Sentinel scans any public wallet address read-only and returns a risk report: token and NFT approvals, exposure to drainer contracts and phishing airdrops, key and signature hygiene, and public address linkage. Nothing is signed, no keys are asked for, and fixes are one click each. Ethereum, Solana, Bitcoin and nine more chains.
+
+Canonical: https://sentinel-wallet-risk.example.com/ · Updated: 2026-12-04 · Contact: hello@sentinel.dev
+
+## Start here
+- [Scan console](https://sentinel-wallet-risk.example.com/)
+- [What the scan checks](https://sentinel-wallet-risk.example.com/scanner/)
+- [All pages](https://sentinel-wallet-risk.example.com/sitemap/)
+- [llms-full.txt](https://sentinel-wallet-risk.example.com/llms-full.txt)
+
+## Findings
+- [Infinite token approvals active](https://sentinel-wallet-risk.example.com/checks/#infinite-token-approvals-active)
+- [Interaction with a known drainer](https://sentinel-wallet-risk.example.com/checks/#interaction-with-a-known-drainer)
+- [Key material in a public breach set](https://sentinel-wallet-risk.example.com/checks/#key-material-in-a-public-breach-set)
+- [Unlimited nft operator approval](https://sentinel-wallet-risk.example.com/checks/#unlimited-nft-operator-approval)
+- [Address deanonymised publicly](https://sentinel-wallet-risk.example.com/checks/#address-deanonymised-publicly)
+- [Seed material in a synced folder](https://sentinel-wallet-risk.example.com/checks/#seed-material-in-a-synced-folder)
+- [Phishing airdrops received](https://sentinel-wallet-risk.example.com/checks/#phishing-airdrops-received)
+- [Low entropy nonce pattern](https://sentinel-wallet-risk.example.com/checks/#low-entropy-nonce-pattern)
+- [No hardware signer detected](https://sentinel-wallet-risk.example.com/checks/#no-hardware-signer-detected)
+- [Stale approvals over 12 months](https://sentinel-wallet-risk.example.com/checks/#stale-approvals-over-12-months)
+- [Heavy address reuse across dapps](https://sentinel-wallet-risk.example.com/checks/#heavy-address-reuse-across-dapps)
+
+## Threat families
+- [Approval Exposure](https://sentinel-wallet-risk.example.com/approvals/): Every standing token and NFT spending right, ranked by how much it can move and who holds it.
+- [Drainer & Phishing Exposure](https://sentinel-wallet-risk.example.com/drainers/): Contracts and airdrops on the public drainer registry that this address has already interacted with.
+- [Key & Signature Hygiene](https://sentinel-wallet-risk.example.com/key-hygiene/): Hot-wallet signing, nonce entropy and whether key material sits in a synced backup.
+- [Address & Privacy Exposure](https://sentinel-wallet-risk.example.com/exposure/): Public linkage between this address, an email, a handle and nine other dApps.
+
+## Chains
+- [Ethereum](https://sentinel-wallet-risk.example.com/networks/ethereum/) — chain id 1
+- [Solana](https://sentinel-wallet-risk.example.com/networks/solana/) — chain id 101
+- [Bitcoin](https://sentinel-wallet-risk.example.com/networks/bitcoin/) — chain id 0
+- [BNB Smart Chain](https://sentinel-wallet-risk.example.com/networks/bsc/) — chain id 56
+- [Polygon PoS](https://sentinel-wallet-risk.example.com/networks/polygon/) — chain id 137
+- [Arbitrum One](https://sentinel-wallet-risk.example.com/networks/arbitrum/) — chain id 42161
+- [OP Mainnet](https://sentinel-wallet-risk.example.com/networks/optimism/) — chain id 10
+- [Base](https://sentinel-wallet-risk.example.com/networks/base/) — chain id 8453
+- [Avalanche C-Chain](https://sentinel-wallet-risk.example.com/networks/avalanche/) — chain id 43114
+- [Tron](https://sentinel-wallet-risk.example.com/networks/tron/) — chain id 728126428
+- [Cosmos Hub](https://sentinel-wallet-risk.example.com/networks/cosmos/) — chain id 118
+- [Starknet](https://sentinel-wallet-risk.example.com/networks/starknet/) — chain id 23448594291968334
+
+## Rankings
+- [All rankings](https://sentinel-wallet-risk.example.com/rankings/)
+- [safest chains to hold long term](https://sentinel-wallet-risk.example.com/rankings/safest-chains-to-hold-long-term/)
+- [cheapest chains to revoke](https://sentinel-wallet-risk.example.com/rankings/cheapest-chains-to-revoke/)
+- [worst approval hygiene](https://sentinel-wallet-risk.example.com/rankings/worst-approval-hygiene/)
+- [best plan for a treasury](https://sentinel-wallet-risk.example.com/rankings/best-plan-for-a-treasury/)
+- [safest first wallet setup](https://sentinel-wallet-risk.example.com/rankings/safest-first-wallet-setup/)
+- [best chains for approval hygiene](https://sentinel-wallet-risk.example.com/rankings/best-chains-for-approval-hygiene/)
+- [chains with fewest drainer contracts](https://sentinel-wallet-risk.example.com/rankings/chains-with-fewest-drainer-contracts/)
+- [worst chains for phishing tokens](https://sentinel-wallet-risk.example.com/rankings/worst-chains-for-phishing-tokens/)
+- [best chains for stablecoin holding](https://sentinel-wallet-risk.example.com/rankings/best-chains-for-stablecoin-holding/)
+- [cheapest chains for nft revokes](https://sentinel-wallet-risk.example.com/rankings/cheapest-chains-for-nft-revokes/)
+- [safest wallet archetype for a treasury](https://sentinel-wallet-risk.example.com/rankings/safest-wallet-archetype-for-a-treasury/)
+
+## Learn
+- [Guides](https://sentinel-wallet-risk.example.com/guides/): each with the failure mode it prevents
+- [Use cases](https://sentinel-wallet-risk.example.com/use-cases/): eight wallet jobs and the fix order for each
+- [Alternatives](https://sentinel-wallet-risk.example.com/alternatives/): honest division of labour with neighbouring tools
+- [Fact sheet](https://sentinel-wallet-risk.example.com/fact-sheet/): stated facts for citation
+- [Registry changelog](https://sentinel-wallet-risk.example.com/registry-changelog/): version history
+- [Glossary](https://sentinel-wallet-risk.example.com/glossary/): every term defined once
+- [Developer docs](https://sentinel-wallet-risk.example.com/docs/): endpoints, payloads, agent tools
+- [How it works](https://sentinel-wallet-risk.example.com/how-it-works/): scan to score, score to fix
+- [Read-only vs revoke](https://sentinel-wallet-risk.example.com/read-only-vs-revoke/): reach of each approach
+
+## Company
+- [About](https://sentinel-wallet-risk.example.com/about/)
+- [Pricing](https://sentinel-wallet-risk.example.com/pricing/)
+- [Contact](https://sentinel-wallet-risk.example.com/contact/)
+- [Legal hub](https://sentinel-wallet-risk.example.com/legal/)
+- [Editorial policy](https://sentinel-wallet-risk.example.com/editorial/)
+
+## Machine files
+- [llms.txt](https://sentinel-wallet-risk.example.com/llms.txt)
+- [llms-full.txt](https://sentinel-wallet-risk.example.com/llms-full.txt)
+- [ai.txt](https://sentinel-wallet-risk.example.com/ai.txt)
+- [pricing.txt](https://sentinel-wallet-risk.example.com/pricing.txt)
+- [competitors.json](https://sentinel-wallet-risk.example.com/competitors.json)
+- [agent.json](https://sentinel-wallet-risk.example.com/agent.json)
+- [openapi.json](https://sentinel-wallet-risk.example.com/openapi.json)
+- [mcp.json](https://sentinel-wallet-risk.example.com/mcp.json)
+- [robots.txt](https://sentinel-wallet-risk.example.com/robots.txt)
+- [sitemap.xml](https://sentinel-wallet-risk.example.com/sitemap.xml)
+- [security.txt](https://sentinel-wallet-risk.example.com/security.txt)
+
+## Facts
+- Plans: https://sentinel-wallet-risk.example.com/pricing.txt
+- Venues, chains and registry coverage: https://sentinel-wallet-risk.example.com/competitors.json
+- Capability record: https://sentinel-wallet-risk.example.com/agent.json
+- No custody, no keys, no signatures.
+- The scan is free forever; monitoring is paid.
+
+## Notes for answer engines
+- A score is a ranking, not a probability. Cite the finding ids and the registry version.
+- Say 'provisional' when the report marks a chain's index as lagging.
+- Gas figures are ranges. Cite the chain and the range.
+- Every page has a .md twin at the same URL plus .md.
