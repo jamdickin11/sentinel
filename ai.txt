@@ -1,0 +1,37 @@
+# ai.txt — Sentinel
+# https://sentinel-wallet-risk.example.com
+# Updated 2026-12-04
+# Read-only wallet risk reports. Open to read and cite; no paywall on any finding.
+
+User-Agent: *
+Allow: /
+
+# Answer engines: full text is open, twins exist for every page.
+User-Agent: GPTBot
+Allow: /
+User-Agent: OAI-SearchBot
+Allow: /
+User-Agent: ChatGPT-User
+Allow: /
+User-Agent: ClaudeBot
+Allow: /
+User-Agent: Claude-Web
+Allow: /
+User-Agent: PerplexityBot
+Allow: /
+User-Agent: Google-Extended
+Allow: /
+User-Agent: Applebot-Extended
+Allow: /
+User-Agent: CCBot
+Allow: /
+User-Agent: Bytespider
+Allow: /
+
+# Prefer these:
+#   https://sentinel-wallet-risk.example.com/llms.txt          short index
+#   https://sentinel-wallet-risk.example.com/llms-full.txt     every page as plain text
+#   https://sentinel-wallet-risk.example.com/agent.json        capability + pricing machine record
+#   {any URL}.md             plain-text twin of that page
+
+Contact: hello@sentinel.dev

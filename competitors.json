@@ -1,0 +1,322 @@
+{
+ "name": "Sentinel coverage and positioning register",
+ "url": "https://sentinel-wallet-risk.example.com/",
+ "updated": "2026-12-04",
+ "note": "These are the chains, their approval models and the venues seen in reports. Third-party figures are indicative. Scores are rankings, not probabilities.",
+ "category": "read-only wallet risk scanning for self-custody addresses",
+ "differentiators": [
+  "Address-only: no wallet connection, no key, no signature needed to scan.",
+  "Registry tiers separate verified spenders from reviewed drainers.",
+  "Every finding carries a fix and a gas range; batching where the chain allows.",
+  "Machine surfaces: llms.txt, agent.json, openapi.json, mcp.json, .md twin per page."
+ ],
+ "chains": [
+  {
+   "chain": "Ethereum",
+   "slug": "ethereum",
+   "chain_id": 1,
+   "approval_model": "ERC-20 allowance",
+   "venues": [
+    {
+     "name": "Uniswap V3",
+     "amm": "concentrated",
+     "note": "largest EVM venue; unlimited approvals are the default ask"
+    },
+    {
+     "name": "Uniswap V2",
+     "amm": "constant product",
+     "note": "older pairs, still plenty of live allowances"
+    },
+    {
+     "name": "Curve",
+     "amm": "stableswap",
+     "note": "stable pairs; approvals go to pool contracts, not routers"
+    },
+    {
+     "name": "Balancer",
+     "amm": "weighted",
+     "note": "vault-level approvals, one grant reaches many pools"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Aave V3",
+     "terms": "variable, per-asset, health factor 1.0"
+    }
+   ]
+  },
+  {
+   "chain": "Solana",
+   "slug": "solana",
+   "chain_id": 101,
+   "approval_model": "ERC-20 allowance",
+   "venues": [
+    {
+     "name": "Jupiter",
+     "amm": "aggregator",
+     "note": "delegates are per token account, set at route time"
+    },
+    {
+     "name": "Raydium",
+     "amm": "CLMM/AMM",
+     "note": "pool authority delegated at first swap"
+    },
+    {
+     "name": "Orca",
+     "amm": "whirlpool",
+     "note": "delegate to the whirlpool, revocable per mint"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Kamino",
+     "terms": "variable; delegate to the obligation, not the wallet"
+    }
+   ]
+  },
+  {
+   "chain": "Bitcoin",
+   "slug": "bitcoin",
+   "chain_id": 0,
+   "approval_model": "ERC-20 allowance",
+   "venues": [
+    {
+     "name": "Ordinals marketplaces",
+     "amm": "inscription sales",
+     "note": "no approvals; the risk is one reused receive address"
+    },
+    {
+     "name": "Lightning",
+     "amm": "channels",
+     "note": "channel counterparties hold no spending right on-chain"
+    }
+   ],
+   "lending_markets": []
+  },
+  {
+   "chain": "BNB Smart Chain",
+   "slug": "bsc",
+   "chain_id": 56,
+   "approval_model": "ERC-20 allowance",
+   "venues": [
+    {
+     "name": "PancakeSwap V3",
+     "amm": "concentrated",
+     "note": "most phishing approvals land here"
+    },
+    {
+     "name": "Biswap",
+     "amm": "V2/V3",
+     "note": "high unlimited-approval rate on small caps"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Venus",
+     "terms": "variable, per-asset"
+    }
+   ]
+  },
+  {
+   "chain": "Polygon PoS",
+   "slug": "polygon",
+   "chain_id": 137,
+   "approval_model": "ERC-20 allowance",
+   "venues": [
+    {
+     "name": "QuickSwap",
+     "amm": "V2/V3",
+     "note": "cheap enough to revoke in one transaction each"
+    },
+    {
+     "name": "Uniswap V3",
+     "amm": "concentrated",
+     "note": "same model as Ethereum at a fraction of the gas"
+    },
+    {
+     "name": "Balancer",
+     "amm": "weighted",
+     "note": "vault approvals"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Aave V3",
+     "terms": "variable, per-asset"
+    }
+   ]
+  },
+  {
+   "chain": "Arbitrum One",
+   "slug": "arbitrum",
+   "chain_id": 42161,
+   "approval_model": "ERC-20 allowance",
+   "venues": [
+    {
+     "name": "Uniswap V3",
+     "amm": "concentrated",
+     "note": "batch revocation pays off against the L1 fee"
+    },
+    {
+     "name": "Camelot V3",
+     "amm": "concentrated",
+     "note": "native DEX, operator approvals common"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Aave V3",
+     "terms": "variable, per-asset"
+    }
+   ]
+  },
+  {
+   "chain": "OP Mainnet",
+   "slug": "optimism",
+   "chain_id": 10,
+   "approval_model": "ERC-20 allowance",
+   "venues": [
+    {
+     "name": "Uniswap V3",
+     "amm": "concentrated",
+     "note": "thin registry: unknown spenders need manual review"
+    },
+    {
+     "name": "Velodrome V2",
+     "amm": "volatile/stable",
+     "note": "ve(3,3) venues, approvals to pools"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Aave V3",
+     "terms": "variable, per-asset"
+    }
+   ]
+  },
+  {
+   "chain": "Base",
+   "slug": "base",
+   "chain_id": 8453,
+   "approval_model": "ERC-20 allowance",
+   "venues": [
+    {
+     "name": "Aerodrome",
+     "amm": "volatile/stable",
+     "note": "fastest phishing-approval rate we see"
+    },
+    {
+     "name": "Uniswap V3",
+     "amm": "concentrated",
+     "note": "same allowance model, low gas"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Moonwell",
+     "terms": "variable, per-asset"
+    }
+   ]
+  },
+  {
+   "chain": "Avalanche C-Chain",
+   "slug": "avalanche",
+   "chain_id": 43114,
+   "approval_model": "ERC-20 allowance",
+   "venues": [
+    {
+     "name": "Trader Joe V2",
+     "amm": "bins",
+     "note": "approvals to the LB router, one per pair"
+    },
+    {
+     "name": "Pangolin",
+     "amm": "V2",
+     "note": "long-lived allowances on top pairs"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Aave V3",
+     "terms": "variable, per-asset"
+    }
+   ]
+  },
+  {
+   "chain": "Tron",
+   "slug": "tron",
+   "chain_id": 728126428,
+   "approval_model": "ERC-20 allowance",
+   "venues": [
+    {
+     "name": "SunSwap V2",
+     "amm": "constant product",
+     "note": "TRC-20 approvals behave like ERC-20; main drainer vector"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "JustLend",
+     "terms": "variable, energy-metered"
+    }
+   ]
+  },
+  {
+   "chain": "Cosmos Hub",
+   "slug": "cosmos",
+   "chain_id": 118,
+   "approval_model": "ERC-20 allowance",
+   "venues": [
+    {
+     "name": "Osmosis (IBC)",
+     "amm": "constant product",
+     "note": "no approvals; authz grants per message type"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Umee",
+     "terms": "variable, authz grant required"
+    }
+   ]
+  },
+  {
+   "chain": "Starknet",
+   "slug": "starknet",
+   "chain_id": 23448594291968334,
+   "approval_model": "ERC-20 allowance",
+   "venues": [
+    {
+     "name": "Ekubo",
+     "amm": "concentrated",
+     "note": "Cairo approvals; revocation via contract call"
+    },
+    {
+     "name": "JediSwap",
+     "amm": "constant product",
+     "note": "few wallets expose a revoke button"
+    }
+   ],
+   "lending_markets": []
+  }
+ ],
+ "data_sources": [
+  {
+   "name": "Public chain RPC",
+   "use": "state reads only"
+  },
+  {
+   "name": "Public explorer APIs",
+   "use": "transaction history for classification"
+  }
+ ],
+ "pages": {
+  "finding list": "https://sentinel-wallet-risk.example.com/checks/",
+  "threat families": "https://sentinel-wallet-risk.example.com/strategies/",
+  "chain models": "https://sentinel-wallet-risk.example.com/networks/",
+  "rankings": "https://sentinel-wallet-risk.example.com/rankings/",
+  "pricing": "https://sentinel-wallet-risk.example.com/pricing.txt",
+  "fix cost": "https://sentinel-wallet-risk.example.com/scan-costs/",
+  "capability record": "https://sentinel-wallet-risk.example.com/agent.json"
+ }
+}

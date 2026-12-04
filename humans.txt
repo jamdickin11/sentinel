@@ -1,0 +1,9 @@
+/* TEAM */
+Site: Sentinel
+Contact: hello@sentinel.dev
+Location: remote
+
+/* SITE */
+Updated: 2026-12-04
+Standards: HTML5, CSS3, ES2020
+Software: static site, no runtime dependencies
